@@ -21,7 +21,7 @@
       "total": 16
     },
     "E02": {
-      "passed": 13,
+      "passed": 12,
       "total": 16
     },
     "E03": {
@@ -83,7 +83,7 @@
     "E16": {
       "passed": 16,
       "total": 16,
-      "judge_missing": 0
+      "judge_missing": 2
     },
     "E17": {
       "passed": 7,

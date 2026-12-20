@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
+
+:root {
+  --paper: #F4F6F8;
+  --ink: #131A2B;
+  --carbon: #2F47C2;
+  --pass: #0B7A53;
+  --fail: #B42318;
+  --unrun: #7C869B;
+  --caution: #8A5700;
+  --rule: #D5DAE3;
+  --track: #E1E6EE;
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+
+.stApp label, .stApp label p, .stApp button, .stApp button p { font-family: var(--sans); }
+.block-container { max-width: 1180px; padding-top: 2.5rem; }
+
+.ms { color: var(--ink); font-family: var(--serif); font-size: 1.0625rem; line-height: 1.55; }
+.ms p { font-family: var(--serif); font-size: 1.0625rem; max-width: 62ch; margin: 0 0 0.75rem; }
+.ms p.ms-status, .ms p.ms-tally, .ms p.ms-group-name, .ms p.ms-eval { font-family: var(--sans); }
+.ms a { color: var(--carbon); text-underline-offset: 0.18em; }
+.ms a:focus-visible { outline: 3px solid var(--carbon); outline-offset: 3px; }
+
+.ms-title {
+  font-family: var(--sans); font-stretch: 125%; font-weight: 760;
+  font-size: clamp(2.2rem, 5.4vw, 4.2rem); line-height: 0.98; letter-spacing: -0.025em;
+  margin: 0 0 1rem; max-width: 16ch;
+}
+.ms-h2 {
+  font-family: var(--sans); font-stretch: 112%; font-weight: 680;
+  font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.01em;
+  margin: 3.5rem 0 0.4rem; padding-top: 1.1rem; border-top: 3px solid var(--ink);
+}
+.ms-h3 { font-family: var(--sans); font-weight: 650; font-size: 1.08rem; margin: 1.9rem 0 0.5rem; }
+.ms-note { color: #4A5468; font-size: 1rem; }
+
+/* Status line: says plainly what kind of numbers these are */
+.ms-status {
+  font-family: var(--sans); font-weight: 560; font-size: 1.02rem; line-height: 1.4;
+  padding: 0.7rem 0.95rem; margin: 1.4rem 0 0; border-left: 6px solid var(--unrun);
+  background: #fff; max-width: 70ch;
+}
+.ms-status.is-live { border-color: var(--pass); }
+.ms-status.is-rehearsal, .ms-status.is-fixture { border-color: var(--caution); background: #FFF6E3; }
+
+.ms-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1.4rem;
+  font-family: var(--sans); font-size: 0.95rem; margin: 1.1rem 0 0 !important; padding: 0 !important; }
+.ms-meta dt { color: #4A5468; margin: 0 !important; padding: 0 !important; font-weight: 400; }
+.ms-meta dd { margin: 0 !important; padding: 0 !important; font-weight: 560; font-variant-numeric: tabular-nums; }
+
+/* The mark sheet: one box per eval */
+.ms-sheet { display: flex; flex-wrap: wrap; gap: 1.6rem 2.6rem; margin: 2.2rem 0 0.9rem; }
+.ms-group-name { font-family: var(--sans); font-size: 0.92rem; font-weight: 600; margin: 0 0 0.5rem; }
+.ms-cells { display: grid; grid-template-columns: repeat(8, 3rem); gap: 0.4rem; }
+.ms-cell {
+  box-sizing: border-box; width: 3rem; height: 3rem; display: grid; place-items: center;
+  font-family: var(--sans); font-stretch: 75%; font-weight: 720; font-size: 1.12rem;
+  font-variant-numeric: tabular-nums; border-radius: 3px; cursor: default;
+  border: 2px solid var(--unrun); color: var(--unrun); background: transparent;
+}
+.ms-cell.is-pass { background: var(--pass); border-color: var(--pass); color: #fff; }
+.ms-cell.is-fail {
+  border-color: var(--fail); color: #fff;
+  background: linear-gradient(225deg, var(--paper) 0 20%, transparent 20%), var(--fail);
+}
+.ms-cell.is-unscored { border-style: dashed; border-color: var(--caution); color: var(--caution); }
+
+.ms-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; font-family: var(--sans);
+  font-size: 0.92rem; margin: 1.1rem 0 0 !important; padding: 0 !important; list-style: none; }
+.ms-legend li { display: flex; align-items: center; gap: 0.5rem; margin: 0 !important; padding: 0 !important; }
+.ms-legend .ms-cell { width: 1.15rem; height: 1.15rem; border-width: 2px; }
+.ms p.ms-tally { font-weight: 600; font-size: 1.05rem; margin: 1.3rem 0 0; }
+
+/* Rubric rows */
+.ms-row {
+  display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 8.5rem minmax(11rem, 17rem);
+  gap: 0.3rem 1.3rem; align-items: start; padding: 0.95rem 0; border-top: 1px solid var(--rule);
+}
+.ms-row:last-child { border-bottom: 1px solid var(--rule); }
+.ms-id { font-family: var(--sans); font-stretch: 75%; font-weight: 740; font-size: 1.35rem; line-height: 1.2; }
+.ms-eval { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; line-height: 1.35; margin: 0 0 0.2rem; }
+.ms-rule { font-size: 0.98rem; color: #333D52; margin: 0; }
+.ms-grader { font-family: var(--sans); font-size: 0.9rem; line-height: 1.4; color: #333D52; }
+.ms-grader b { display: block; color: var(--ink); font-weight: 600; }
+
+.ms-gauge { position: relative; height: 0.7rem; background: var(--track); margin: 0.35rem 0 0.45rem; }
+.ms-fill { height: 100%; background: var(--unrun); }
+.ms-fill.is-pass { background: var(--pass); }
+.ms-fill.is-fail { background: var(--fail); }
+.ms-tick { position: absolute; top: -0.3rem; bottom: -0.3rem; width: 2px; background: var(--ink); transform: translateX(-1px); }
+.ms-score { display: flex; justify-content: space-between; gap: 0.8rem; font-family: var(--sans);
+  font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.ms-score strong { font-weight: 650; }
+.ms-score .is-pass { color: var(--pass); }
+.ms-score .is-fail { color: var(--fail); }
+.ms-score .is-unrun { color: #4A5468; font-weight: 500; }
+.ms-score .is-unscored { color: var(--caution); }
+
+/* Required checks */
+.ms-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 1.2rem; }
+.ms-check h3 { margin-top: 0; }
+.ms-list { list-style: none; margin: 0.4rem 0 0 !important; padding: 0 !important; font-family: var(--sans); font-size: 0.95rem; }
+.ms-list li { margin: 0 !important; display: flex; gap: 0.6rem; align-items: baseline; padding: 0.38rem 0; border-top: 1px solid var(--rule); }
+.ms-list .ms-what { flex: 1; }
+.ms-state { font-weight: 620; text-align: right; max-width: 55%; }
+.ms-state.is-pass { color: var(--pass); }
+.ms-state.is-fail { color: var(--fail); }
+.ms-state.is-unrun { color: #4A5468; font-weight: 500; }
+.ms-state.is-unscored { color: var(--caution); }
+
+/* Tables */
+.ms-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.95rem;
+  font-variant-numeric: tabular-nums; margin-top: 0.8rem; }
+.ms-table th { text-align: left; font-weight: 600; padding: 0.5rem 0.9rem 0.5rem 0; border-bottom: 2px solid var(--ink); }
+.ms-table td { padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ms-scroll { overflow-x: auto; }
+
+@media (max-width: 760px) {
+  .ms-cells { grid-template-columns: repeat(6, 2.7rem); }
+  .ms-cell { width: 2.7rem; height: 2.7rem; }
+  .ms-row { grid-template-columns: 2.8rem minmax(0, 1fr); }
+  .ms-row .ms-grader, .ms-row .ms-result { grid-column: 2; }
+  .ms-checks { grid-template-columns: 1fr; }
+}

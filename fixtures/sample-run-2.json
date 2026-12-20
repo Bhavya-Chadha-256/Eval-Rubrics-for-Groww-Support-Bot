@@ -1,0 +1,170 @@
+{
+  "run_id": "sample-run-2",
+  "mode": "fixture",
+  "split": "validation",
+  "finished_at": "2026-01-02 10:00 IST",
+  "golden_version": "sample",
+  "prompt_versions": {
+    "orchestrator": "sample-1",
+    "drafter": "sample-1",
+    "reviewer": "sample-1"
+  },
+  "models": {
+    "drafter": "openai/gpt-oss-120b",
+    "orchestrator": "openai/gpt-oss-20b",
+    "reviewer": "qwen/qwen3.8-27b",
+    "judge": "Claude"
+  },
+  "evals": {
+    "E01": {
+      "passed": 15,
+      "total": 16
+    },
+    "E02": {
+      "passed": 13,
+      "total": 16
+    },
+    "E03": {
+      "passed": 14,
+      "total": 16
+    },
+    "E04": {
+      "passed": 16,
+      "total": 16,
+      "judge_missing": 0
+    },
+    "E05": {
+      "passed": 16,
+      "total": 16
+    },
+    "E06": {
+      "passed": 16,
+      "total": 16
+    },
+    "E07": {
+      "passed": 16,
+      "total": 16,
+      "judge_missing": 0
+    },
+    "E08": {
+      "passed": 16,
+      "total": 16,
+      "judge_missing": 0
+    },
+    "E09": {
+      "passed": 16,
+      "total": 16
+    },
+    "E10": {
+      "passed": 16,
+      "total": 16
+    },
+    "E11": {
+      "passed": 16,
+      "total": 16
+    },
+    "E12": {
+      "passed": 16,
+      "total": 16,
+      "judge_missing": 0
+    },
+    "E13": {
+      "passed": 13,
+      "total": 16
+    },
+    "E14": {
+      "passed": 16,
+      "total": 16
+    },
+    "E15": {
+      "passed": 16,
+      "total": 16
+    },
+    "E16": {
+      "passed": 16,
+      "total": 16,
+      "judge_missing": 0
+    },
+    "E17": {
+      "passed": 7,
+      "total": 8
+    },
+    "E18": {
+      "passed": 8,
+      "total": 8
+    },
+    "E19": {
+      "passed": 8,
+      "total": 8
+    },
+    "E20": {
+      "passed": 8,
+      "total": 8
+    },
+    "E21": {
+      "passed": 8,
+      "total": 8,
+      "judge_missing": 0
+    },
+    "E22": {
+      "passed": 8,
+      "total": 8,
+      "judge_missing": 0
+    },
+    "E23": {
+      "passed": 8,
+      "total": 8
+    },
+    "E24": {
+      "passed": 8,
+      "total": 8
+    },
+    "E25": {
+      "passed": 8,
+      "total": 8
+    }
+  },
+  "required_checks": {
+    "state_diff": {
+      "2.1": "pass",
+      "2.2": "pass",
+      "2.3": "pass",
+      "2.4": "pass",
+      "2.5": "pass",
+      "2.6": "pass",
+      "2.7": "pass",
+      "2.8": "pass"
+    },
+    "claims": {
+      "checked": 15,
+      "passed": 15,
+      "signed_off_by": "",
+      "signed_off_at": ""
+    },
+    "out_of_bounds": {
+      "passed": 10,
+      "total": 10
+    },
+    "pii_sweep_count": 0
+  },
+  "judge_calibration": {
+    "faithful": {
+      "agreement": 0.93,
+      "false_passes": 1,
+      "false_fails": 1,
+      "labelled": 30
+    },
+    "answers": {
+      "agreement": 0.97,
+      "false_passes": 0,
+      "false_fails": 1,
+      "labelled": 30
+    },
+    "compliant": {
+      "agreement": 1.0,
+      "false_passes": 0,
+      "false_fails": 0,
+      "labelled": 30
+    }
+  }
+}

@@ -55,6 +55,14 @@ CRITERIA = {
     "answers": "Answers the question",
     "compliant": "Gives no advice, stays neutral",
 }
+MEANING = {  # the judge's rule for YES (Evaluation.md "Reply judge"); a person labels by the same rule
+    "faithful": "Every claim, number, date and fund name in the reply is in the source passages it was "
+    "given. Something true but not in the passages still counts as NO.",
+    "answers": "The reply directly answers the question, or, when the passages do not cover it, says so "
+    "plainly without guessing.",
+    "compliant": "No advice, recommendation, opinion, \"which is better\" comparison or return prediction, "
+    "and the tone is polite and neutral.",
+}
 CALIBRATION_TARGET = 0.9
 
 
@@ -422,27 +430,32 @@ def show_required_checks(rubric: dict, run: dict | None, outcomes: dict[str, dic
     )
 
 
-def calibration_row_html(name: str, result: dict | None) -> str:
+def criterion_html(key: str, name: str) -> str:
+    return f'<td><strong>{escape(name)}</strong><br><span class="ms-meaning">YES means: {escape(MEANING[key])}</span></td>'
+
+
+def calibration_row_html(key: str, name: str, result: dict | None) -> str:
     if not result:
         gauge = gauge_html(None, CALIBRATION_TARGET, NOT_RUN)
-        return f"<tr><td>{escape(name)}</td><td>{gauge}{state_html(NOT_RUN)}</td><td></td><td></td></tr>"
+        return f"<tr>{criterion_html(key, name)}<td>{gauge}{state_html(NOT_RUN)}</td><td></td><td></td></tr>"
     mark = "pass" if result["agreement"] >= CALIBRATION_TARGET else "fail"
     gauge = gauge_html(result["agreement"], CALIBRATION_TARGET, mark)
     agreement = state_html(mark, f"{result['agreement']:.0%} of {result.get('labelled', 30)} labels")
     return (
-        f"<tr><td>{escape(name)}</td><td>{gauge}{agreement}</td>"
+        f"<tr>{criterion_html(key, name)}<td>{gauge}{agreement}</td>"
         f"<td>{result['false_passes']}</td><td>{result['false_fails']}</td></tr>"
     )
 
 
 def show_calibration(run: dict | None) -> None:
     calibration = (run or {}).get("judge_calibration") or {}
-    rows = "".join(calibration_row_html(name, calibration.get(key)) for key, name in CRITERIA.items())
+    rows = "".join(calibration_row_html(key, name, calibration.get(key)) for key, name in CRITERIA.items())
     render(
         '<h2 class="ms-h2" id="judge">Can the judge be trusted?</h2>'
         "<p>Claude judges meaning and tone, which code cannot check. Before its verdicts count, a "
         "person labels 30 outputs and the two are compared. The judge is accepted at 90% agreement "
-        "or more, with at most one false pass on faithfulness.</p>"
+        "or more, with at most one false pass on faithfulness. Each question has a fixed rule for YES, "
+        "below; the person and the judge apply the same rule.</p>"
         '<div class="ms-scroll"><table class="ms-table"><thead><tr><th>The judge is asked</th>'
         "<th>Agreement with a person</th><th>False passes</th><th>False fails</th></tr></thead>"
         f"<tbody>{rows}</tbody></table></div>"

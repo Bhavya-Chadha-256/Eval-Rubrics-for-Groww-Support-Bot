@@ -193,3 +193,4 @@ html { scroll-behavior: smooth; }
 .ms-phases tbody th { border-bottom: 1px solid var(--rule); padding: 0.55rem 1.4rem 0.55rem 0; vertical-align: top; }
 .ms-ledger td.ms-q { min-width: 14rem; max-width: 24rem; }
 .ms-ledger td:nth-child(n+4):not(.ms-q) { text-align: center; padding-right: 0.5rem; }
+.ms-meaning { display: block; max-width: 34rem; font-size: 0.92rem; line-height: 1.4; color: #4A5468; margin-top: 0.2rem; }

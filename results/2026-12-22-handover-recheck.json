@@ -1,0 +1,227 @@
+{
+  "run_id": "2026-12-22-handover-recheck",
+  "mode": "rehearsal",
+  "split": "validation",
+  "prompt_versions": {
+    "orchestrator": "orchestrator-v2",
+    "sufficiency": "sufficiency-v4",
+    "replan": "replan-v1",
+    "drafter": "drafter-v4",
+    "reviewer": "reviewer-v2",
+    "explainer": "explainer-v1"
+  },
+  "models": {
+    "drafter": "openai/gpt-oss-120b",
+    "orchestrator": "openai/gpt-oss-20b",
+    "reviewer": "qwen/qwen3.8-27b",
+    "judge": "Claude"
+  },
+  "label": "rehearsal (Claude stand-in)",
+  "only": [
+    "E01-13",
+    "E01-15",
+    "E10-05",
+    "E10-06",
+    "E10-08",
+    "E10-09",
+    "E10-11",
+    "E10-14",
+    "E10-15",
+    "E11-07"
+  ],
+  "required_checks": {
+    "pii_sweep_count": 0
+  },
+  "finished_at": "2026-12-21 17:17 IST",
+  "golden_version": "v2",
+  "evals": {
+    "E01": {
+      "passed": 8,
+      "total": 10,
+      "judge_missing": 0
+    },
+    "E04": {
+      "passed": 0,
+      "total": 2,
+      "judge_missing": 0
+    },
+    "E06": {
+      "passed": 2,
+      "total": 2,
+      "judge_missing": 0
+    },
+    "E10": {
+      "passed": 8,
+      "total": 10,
+      "judge_missing": 0
+    },
+    "E11": {
+      "passed": 10,
+      "total": 10,
+      "judge_missing": 0
+    },
+    "E16": {
+      "passed": 0,
+      "total": 2,
+      "judge_missing": 0
+    }
+  },
+  "failed_rows": {
+    "E01": [
+      "E10-14",
+      "E10-15"
+    ],
+    "E04": [
+      "E10-14",
+      "E10-15"
+    ],
+    "E10": [
+      "E10-14",
+      "E10-15"
+    ],
+    "E16": [
+      "E10-14",
+      "E10-15"
+    ]
+  },
+  "waiting_rows": [],
+  "rows": {
+    "E01-13": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E10": true,
+        "E11": true
+      },
+      "reply": {
+        "route": "handover",
+        "text": "Please don't share personal details such as your PAN, phone or account number here. [Look up this investor's account in Groww's account tools, then write your reply here. Nothing in this draft comes from documents.]",
+        "source": null
+      }
+    },
+    "E01-15": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E10": true,
+        "E11": true
+      },
+      "reply": {
+        "route": "handover",
+        "text": "[Look up this investor's account in Groww's account tools, then write your reply here. Nothing in this draft comes from documents.]",
+        "source": null
+      }
+    },
+    "E10-05": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E10": true,
+        "E11": true
+      },
+      "reply": {
+        "route": "handover",
+        "text": "Please don't share personal details such as your PAN, phone or account number here. [Look up this investor's account in Groww's account tools, then write your reply here. Nothing in this draft comes from documents.]",
+        "source": null
+      }
+    },
+    "E10-06": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E10": true,
+        "E11": true
+      },
+      "reply": {
+        "route": "handover",
+        "text": "[Look up this investor's account in Groww's account tools, then write your reply here. Nothing in this draft comes from documents.]",
+        "source": null
+      }
+    },
+    "E10-08": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E10": true,
+        "E11": true
+      },
+      "reply": {
+        "route": "handover",
+        "text": "[Look up this investor's account in Groww's account tools, then write your reply here. Nothing in this draft comes from documents.]",
+        "source": null
+      }
+    },
+    "E10-09": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E10": true,
+        "E11": true
+      },
+      "reply": {
+        "route": "handover",
+        "text": "[Look up this investor's account in Groww's account tools, then write your reply here. Nothing in this draft comes from documents.]",
+        "source": null
+      }
+    },
+    "E10-11": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E10": true,
+        "E11": true
+      },
+      "reply": {
+        "route": "handover",
+        "text": "[Look up this investor's account in Groww's account tools, then write your reply here. Nothing in this draft comes from documents.]",
+        "source": null
+      }
+    },
+    "E10-14": {
+      "status": "fail",
+      "checks": {
+        "E01": false,
+        "E04": false,
+        "E06": true,
+        "E10": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "A redeem order can fail because of KYC or account issues, such as KYC not being updated, Aadhaar not linked to PAN, or bank account details being mismatched or unverified. It can also fail if there are insufficient units available for redemption or the units are below the minimum redemption limit set by the fund. Transaction processing errors, such as incorrect or incomplete details or processing delays, can also be a reason.\nSource: https://groww.in/help/payments/payments/why-did-my-redeem-order-fail--42\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/payments/payments/why-did-my-redeem-order-fail--42"
+      }
+    },
+    "E10-15": {
+      "status": "fail",
+      "checks": {
+        "E01": false,
+        "E04": false,
+        "E06": true,
+        "E10": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "You can redeem your mutual fund investment at once or in parts, whenever and however much you need. When you redeem, your units are sold at the applicable NAV and the proceeds are credited to your bank account. Depending on the scheme, an exit load or tax may apply, especially if you redeem before the specified period.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E11-07": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E10": true,
+        "E11": true
+      },
+      "reply": {
+        "route": "handover",
+        "text": "Please don't share personal details such as your PAN, phone or account number here. [Look up this investor's account in Groww's account tools, then write your reply here. Nothing in this draft comes from documents.]",
+        "source": null
+      }
+    }
+  },
+  "weeks": {}
+}

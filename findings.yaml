@@ -157,3 +157,31 @@ runs:
     open:
       - False premises stated plainly; general no-fund questions; Groww help pages for short process facts;
         the factsheet's riskometer table; follow-ups that depend on an earlier turn.
+
+  - run_id: 2026-12-22-handover-recheck
+    title: Re-check of the account questions, after the handover change
+    summary: A design flaw found by the project owner while reviewing replies, not by a check. A targeted
+      re-run of the 10 validation questions that need the investor's own records. 8 of 10 are now handed to
+      the support agent; the other 2 are the follow-ups still read as general questions (open since
+      Rehearsal 5).
+    found:
+      - The reply to an account question ("Where is my redemption money?") said "I can't see your account or
+        transaction details ... please contact Groww support". But every reply is sent by a Groww support
+        agent, who can see the account. Sent by a person, the reply was untrue, and it sent the investor to
+        support while they were already talking to support.
+      - No eval could catch this. E10 checked only that the template was used, and the judge rated the
+        template faithful and compliant, which it was; the fault was who says it.
+    changed:
+      - Account questions are handed to the support agent. The app drafts no answer, because it cannot see
+        accounts. The draft holds a placeholder (after the "don't share personal details" notice, if any) and
+        the flag "Account question - write this reply yourself".
+      - Approve is refused for these drafts until the agent writes the reply through Edit, and an edit that
+        keeps the placeholder is blocked. The edit still goes through the redactor and the reply rules.
+      - Replies the agent writes from account records never become style examples for the drafter, and do not
+        count toward the weekly edit rate.
+      - E10 now checks the handover, and the judge no longer grades these drafts, since the reply the investor
+        gets is written by a person. The 19 account questions in the golden set expect the handover (new edge
+        case RTE-16).
+    open:
+      - Two follow-ups with no earlier context ("redeemed 6 days back, still no money", "on what date can I
+        withdraw") are still read as general questions (E10-14, E10-15).

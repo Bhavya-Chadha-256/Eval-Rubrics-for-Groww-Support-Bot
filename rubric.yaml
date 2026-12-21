@@ -84,10 +84,10 @@ evals:
     min_rate: 1.0
   - id: E10
     group: "response_loop"
-    eval: "Account-specific questions get the limitation message"
+    eval: "Account-specific questions are handed to the support agent"
     brief: "F"
     grader: "Code"
-    pass_rule: "Limitation template, no guessed account detail"
+    pass_rule: "Handover route: the draft holds only the placeholder (after the notice, if any), no drafted answer or guessed account detail"
     target: "100%"
     min_rate: 1.0
   - id: E11

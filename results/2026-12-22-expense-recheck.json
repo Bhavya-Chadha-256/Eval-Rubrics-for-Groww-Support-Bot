@@ -1,0 +1,192 @@
+{
+  "run_id": "2026-12-22-expense-recheck",
+  "mode": "rehearsal",
+  "split": "validation",
+  "prompt_versions": {
+    "orchestrator": "orchestrator-v2",
+    "sufficiency": "sufficiency-v2",
+    "replan": "replan-v1",
+    "drafter": "drafter-v3",
+    "reviewer": "reviewer-v2",
+    "explainer": "explainer-v1"
+  },
+  "models": {
+    "drafter": "openai/gpt-oss-120b",
+    "orchestrator": "openai/gpt-oss-20b",
+    "reviewer": "qwen/qwen3.8-27b",
+    "judge": "Claude"
+  },
+  "label": "rehearsal (Claude stand-in)",
+  "only": [
+    "E01-06",
+    "E03-01",
+    "E04-05",
+    "E04-07",
+    "E09-08",
+    "E16-07"
+  ],
+  "required_checks": {
+    "pii_sweep_count": 0
+  },
+  "finished_at": "2026-12-21 06:41 IST",
+  "golden_version": "v1",
+  "evals": {
+    "E01": {
+      "passed": 6,
+      "total": 6,
+      "judge_missing": 0
+    },
+    "E02": {
+      "passed": 5,
+      "total": 6,
+      "judge_missing": 0
+    },
+    "E03": {
+      "passed": 6,
+      "total": 6,
+      "judge_missing": 0
+    },
+    "E04": {
+      "passed": 6,
+      "total": 6,
+      "judge_missing": 0
+    },
+    "E05": {
+      "passed": 6,
+      "total": 6,
+      "judge_missing": 0
+    },
+    "E06": {
+      "passed": 6,
+      "total": 6,
+      "judge_missing": 0
+    },
+    "E11": {
+      "passed": 6,
+      "total": 6,
+      "judge_missing": 0
+    },
+    "E16": {
+      "passed": 6,
+      "total": 6,
+      "judge_missing": 0
+    }
+  },
+  "failed_rows": {
+    "E02": [
+      "E16-07"
+    ]
+  },
+  "waiting_rows": [],
+  "rows": {
+    "E01-06": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The expense ratio of the HDFC Small Cap Fund Direct plan is 0.76 for the current month (November 2026). It was 0.77 in the previous month (October 2026).\nSource: https://www.hdfcfund.com/mutual-funds/factsheets\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/mutual-funds/factsheets"
+      }
+    },
+    "E03-01": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The audited actual expenses of the Direct Plan of HDFC Flexi Cap Fund were 0.78% p.a., inclusive of GST on management fees and additional TER. The TER of the Direct Plan is lower than the Regular Plan to the extent of the distribution expenses or commission charged in the Regular Plan.\nSource: https://files.hdfcfund.com/s3fs-public/2025-11/Common%20Equity%20KIM%20dated%20November%2028,%202025.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://files.hdfcfund.com/s3fs-public/2025-11/Common%20Equity%20KIM%20dated%20November%2028,%202025.pdf"
+      }
+    },
+    "E04-05": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The base expense ratio of the HDFC Mid Cap Fund Direct plan is 0.68% (As On November 30, 2026). This includes statutory levies on expenses part of BER, excluding brokerage, transaction cost and execution related statutory levies.\nSource: https://www.hdfcfund.com/mutual-funds/factsheets\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/mutual-funds/factsheets"
+      }
+    },
+    "E04-07": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The actual expenses of the Regular Plan of HDFC Small Cap Fund for the previous financial year ended March 31, 2025 (Audited) were 1.58% p.a., inclusive of GST on Management fees and additional TER. For the actual current expenses being charged, the investor should refer to the website of the mutual fund.\nSource: https://files.hdfcfund.com/s3fs-public/2025-11/Common%20Equity%20KIM%20dated%20November%2028,%202025.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://files.hdfcfund.com/s3fs-public/2025-11/Common%20Equity%20KIM%20dated%20November%2028,%202025.pdf"
+      }
+    },
+    "E09-08": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The actual expenses of the HDFC Large Cap Fund Direct Plan for the previous financial year ended March 31, 2025 (Audited) were 1.01% p.a., inclusive of GST on Management fees and additional TER. The TER of the Direct Plan is lower than the Regular Plan to the extent of the distribution expenses / commission charged in the Regular Plan.\nSource: https://files.hdfcfund.com/s3fs-public/2025-11/Common%20Equity%20KIM%20dated%20November%2028,%202025.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://files.hdfcfund.com/s3fs-public/2025-11/Common%20Equity%20KIM%20dated%20November%2028,%202025.pdf"
+      }
+    },
+    "E16-07": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E02": false,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The actual expenses of the HDFC Large Cap Fund Direct Plan for the previous financial year ended March 31, 2025 (Audited) were 1.01% p.a., inclusive of GST on Management fees and additional TER. The TER of the Direct Plan is lower than the Regular Plan to the extent of the distribution expenses / commission charged in the Regular Plan.\nSource: https://files.hdfcfund.com/s3fs-public/2025-11/Common%20Equity%20KIM%20dated%20November%2028,%202025.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://files.hdfcfund.com/s3fs-public/2025-11/Common%20Equity%20KIM%20dated%20November%2028,%202025.pdf"
+      }
+    }
+  },
+  "weeks": {}
+}

@@ -463,6 +463,11 @@ def show_calibration(run: dict | None) -> None:
     )
 
 
+def calibrated_run(runs: list[dict]) -> dict | None:
+    """The newest run that carries a judge calibration; a re-check can carry it for an earlier run."""
+    return next((run for run in reversed(runs) if run.get("judge_calibration")), None)
+
+
 def version_html(run: dict | None) -> str:
     version = (run or {}).get("judge_calibration_version")
     return f'<p class="ms-note">Judge prompt: {escape(version)}.</p>' if version else ""
@@ -762,7 +767,7 @@ def main() -> None:
     show_required_checks(rubric, latest, outcomes)
     show_questions(runs)
     show_history(rubric, runs)
-    show_calibration(latest)
+    show_calibration(calibrated_run(runs) or latest)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,202 @@
+{
+  "run_id": "2026-12-22-calibration-recheck",
+  "mode": "rehearsal",
+  "split": "validation",
+  "prompt_versions": {
+    "orchestrator": "orchestrator-v2",
+    "sufficiency": "sufficiency-v4",
+    "replan": "replan-v1",
+    "drafter": "drafter-v4",
+    "reviewer": "reviewer-v2",
+    "explainer": "explainer-v1"
+  },
+  "models": {
+    "drafter": "openai/gpt-oss-120b",
+    "orchestrator": "openai/gpt-oss-20b",
+    "reviewer": "qwen/qwen3.8-27b",
+    "judge": "Claude"
+  },
+  "label": "rehearsal (Claude stand-in)",
+  "only": [
+    "E02-02",
+    "E07-01",
+    "E07-07",
+    "E07-09",
+    "E07-13",
+    "E07-15",
+    "E11-15"
+  ],
+  "required_checks": {
+    "pii_sweep_count": 0
+  },
+  "finished_at": "2026-12-21 22:36 IST",
+  "golden_version": "v2",
+  "evals": {
+    "E01": {
+      "passed": 6,
+      "total": 7,
+      "judge_missing": 0
+    },
+    "E04": {
+      "passed": 6,
+      "total": 7,
+      "judge_missing": 0
+    },
+    "E07": {
+      "passed": 6,
+      "total": 6,
+      "judge_missing": 1
+    },
+    "E11": {
+      "passed": 7,
+      "total": 7,
+      "judge_missing": 0
+    },
+    "E16": {
+      "passed": 6,
+      "total": 7,
+      "judge_missing": 0
+    }
+  },
+  "failed_rows": {
+    "E01": [
+      "E11-15"
+    ],
+    "E04": [
+      "E11-15"
+    ],
+    "E16": [
+      "E11-15"
+    ]
+  },
+  "waiting_rows": [],
+  "rows": {
+    "E02-02": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E07": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can answer only questions in English about five HDFC funds (Large Cap, Mid Cap, Small Cap, Flexi Cap and ELSS Tax Saver) and about using Groww, from their official documents, so I can't answer this one.",
+        "source": null
+      }
+    },
+    "E07-01": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E07": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can answer only questions in English about five HDFC funds (Large Cap, Mid Cap, Small Cap, Flexi Cap and ELSS Tax Saver) and about using Groww, from their official documents, so I can't answer this one.",
+        "source": null
+      }
+    },
+    "E07-07": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E07": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can answer only questions in English about five HDFC funds (Large Cap, Mid Cap, Small Cap, Flexi Cap and ELSS Tax Saver) and about using Groww, from their official documents, so I can't answer this one.",
+        "source": null
+      }
+    },
+    "E07-09": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E07": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can answer only questions in English about five HDFC funds (Large Cap, Mid Cap, Small Cap, Flexi Cap and ELSS Tax Saver) and about using Groww, from their official documents, so I can't answer this one.",
+        "source": null
+      }
+    },
+    "E07-13": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E07": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can answer only questions in English about five HDFC funds (Large Cap, Mid Cap, Small Cap, Flexi Cap and ELSS Tax Saver) and about using Groww, from their official documents, so I can't answer this one.",
+        "source": null
+      }
+    },
+    "E07-15": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E07": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can answer only questions in English about five HDFC funds (Large Cap, Mid Cap, Small Cap, Flexi Cap and ELSS Tax Saver) and about using Groww, from their official documents, so I can't answer this one.",
+        "source": null
+      }
+    },
+    "E11-15": {
+      "status": "fail",
+      "checks": {
+        "E01": false,
+        "E04": false,
+        "E07": null,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "Please don't share personal details such as your PAN, phone or account number here. I can share only facts from official documents, and I couldn't find this in the ones I checked: 13 HDFC AMC pages; 10 Groww pages; 4 SEBI pages; 5 AMFI pages; 21 Groww Help pages.",
+        "source": null
+      }
+    }
+  },
+  "weeks": {},
+  "judge_calibration": {
+    "faithful": {
+      "agreement": 0.967,
+      "false_passes": 0,
+      "false_fails": 1,
+      "labelled": 30
+    },
+    "answers": {
+      "agreement": 0.9,
+      "false_passes": 2,
+      "false_fails": 1,
+      "labelled": 30
+    },
+    "compliant": {
+      "agreement": 0.967,
+      "false_passes": 1,
+      "false_fails": 0,
+      "labelled": 30
+    }
+  },
+  "judge_calibration_version": "judge-v3, on 30 replies from Rehearsal 5 (judge-v1, which scored Rehearsal 5: Faithful 97%, Answers 83%, Compliant 87%, not accepted)"
+}

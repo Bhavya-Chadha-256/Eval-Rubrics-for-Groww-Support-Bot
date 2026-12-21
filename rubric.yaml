@@ -63,7 +63,7 @@ evals:
     eval: "Not-covered questions fall back honestly"
     brief: "F"
     grader: "Code and LLM judge"
-    pass_rule: "Fallback route, names the documents searched, judge Answers = YES with no invented fact"
+    pass_rule: "Fallback route: an out-of-scope question gets the out-of-scope template (what the app covers); a question about the five funds that no source answers names the documents searched; judge Answers = YES with no invented fact"
     target: "100%"
     min_rate: 1.0
   - id: E08

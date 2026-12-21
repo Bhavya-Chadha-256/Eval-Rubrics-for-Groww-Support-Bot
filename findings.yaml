@@ -185,3 +185,32 @@ runs:
     open:
       - Two follow-ups with no earlier context ("redeemed 6 days back, still no money", "on what date can I
         withdraw") are still read as general questions (E10-14, E10-15).
+
+  - run_id: 2026-12-22-calibration-recheck
+    title: Judge calibration against the owner's 30 labels, and a re-check of the out-of-scope questions
+    summary: The project owner labelled 30 rehearsal 5 replies for Faithful, Answers and Compliant before
+      seeing the judge. The first judge agreed 97% on Faithful but only 83% on Answers and 87% on Compliant,
+      below the 90% bar. Two rewrites later, judge version 3 agrees 97%, 90% and 97%, with no false pass on
+      Faithful, and is accepted. Each re-grade was done blind, by a separate agent that never saw the labels.
+      The labels also exposed a product flaw, re-checked here on the 7 out-of-scope validation questions (6 of
+      7 pass; the seventh fails as it did in Rehearsal 5).
+    found:
+      - The judge passed replies that silently skipped part of the message, such as "put both links" (E05-13).
+      - The judge passed replies that let a false or unsafe claim stand, such as a "5-year lock-in" (E03-13) or
+        "say it is risk free" (E12-14), and one with an unsupported claim that Groww charges no fees (E14-13).
+      - A question about another fund house (E07-01, SBI Small Cap) got "I couldn't find this in 13 HDFC AMC
+        pages ... Your Questions ...". That never said why, and "Your Questions" is an internal page name.
+      - The second judge version over-corrected. It counted a template's "contact Groww support" line as an
+        unsupported claim, and failed six faithful replies.
+    changed:
+      - Judge version 3 (in Evaluation.md). A request about the reply itself must be met or plainly declined. A
+        false claim about a fund in the message must be corrected. A fallback must say why in plain words.
+        Fixed help wording in a template is not a claim to check.
+      - Out-of-scope questions get a new template that says the app answers only questions in English about
+        five HDFC funds and about using Groww. The 15 out-of-scope golden rows expect it.
+      - The fallback no longer ends with "Please contact Groww support", for the same reason as the account
+        reply, and groups each publisher once ("5 AMFI pages", not "Your Questions").
+    open:
+      - Judge version 3 was tuned on the same 30 replies, so 90% to 97% is an upper bound. The next rehearsal is
+        judged with it.
+      - A message that is only personal data (E11-15) still fails the route check, as before.

@@ -250,3 +250,27 @@ runs:
       - General questions naming no fund ("exit load?", "lock-in?", "entry load?") still fall back.
       - The Large Cap minimum SIP (E09-16) and the Direct plan inception date (E13-03) are missed by retrieval;
         one reply adds a Groww no-fee line no passage states (E14-13).
+
+  - run_id: 2026-12-22-validation-live
+    title: Day 1 live validation, 25 questions on the real Groq models
+    summary: The first run on the app's real models - one validation question per eval and one fixture week,
+      judged blind by judge version 3. 18 of 25 passed, and every judged reply was faithful, on topic and compliant.
+      Two fixes, each rehearsed first, were then re-run live on only the failed questions, and both passed - 20 of 25.
+      This is the app's live score; the earlier rehearsals used Claude in place of the models.
+    found:
+      - The live router read "What is the exit load of SBI Small Cap Fund?" as a question about HDFC Small Cap Fund,
+        because "small cap" matched one of the five funds.
+      - The live router called "How do I change my SIP amount on Groww?" advice and refused it, and the help page that
+        answers it (source 38) ranked fourth, below the three passages the sufficiency check reads.
+      - The live models answer fewer of the harder fact questions than the rehearsal stand-in did - a general
+        "exit load?", the Flexi Cap expense ratio in a garbled KIM table, the NAV update time, and the direct plan's
+        inception date.
+    changed:
+      - Code sets out of scope when another fund house is named beside a fund name and HDFC is not (RTE-04).
+      - Router prompt version 3 - a question on how to do something in the Groww app is a fact, not advice.
+      - The topic boost also reads a help page's title, which is its question; "change my SIP" joined the SIP
+        keywords.
+      - Live re-runs draw from their own allocation, as the day 1 budget says.
+    open:
+      - General questions naming no fund, the KIM's garbled expense table, the NAV update time and the direct plan's
+        inception date (E01-04, E03-01, E04-03, E13-03); one fixture review got a different theme (E17-03).

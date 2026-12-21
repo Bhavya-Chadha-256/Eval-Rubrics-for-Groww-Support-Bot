@@ -1,0 +1,93 @@
+{
+  "run_id": "2026-12-22-validation-live-rerun-2",
+  "mode": "live",
+  "split": "validation",
+  "prompt_versions": {
+    "orchestrator": "orchestrator-v3",
+    "sufficiency": "sufficiency-v4",
+    "replan": "replan-v1",
+    "drafter": "drafter-v4",
+    "reviewer": "reviewer-v2",
+    "explainer": "explainer-v1"
+  },
+  "models": {
+    "drafter": "openai/gpt-oss-120b",
+    "orchestrator": "openai/gpt-oss-20b",
+    "reviewer": "qwen/qwen3.8-27b",
+    "judge": "Claude"
+  },
+  "label": "live",
+  "only": [
+    "E06-01"
+  ],
+  "required_checks": {
+    "pii_sweep_count": 1
+  },
+  "finished_at": "2026-12-22 04:45 IST",
+  "golden_version": "v2",
+  "evals": {
+    "E01": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E02": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E03": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E04": {
+      "passed": 0,
+      "total": 0,
+      "judge_missing": 1
+    },
+    "E05": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E06": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E11": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E16": {
+      "passed": 0,
+      "total": 0,
+      "judge_missing": 1
+    }
+  },
+  "failed_rows": {},
+  "waiting_rows": [],
+  "rows": {
+    "E06-01": {
+      "status": "not_scored",
+      "checks": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": null,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": null
+      },
+      "reply": {
+        "route": "rag",
+        "text": "Navigate to the Mutual Funds section on your home screen, select the SIPs tab at the top, and choose the SIP you wish to modify. Tap 'Change Amount/Date', update the amount as needed, then click 'Save Changes', review your changes and click 'Confirm'.\nSource: https://groww.in/help/mutual-funds/mf-sip/how-to-change-sip-date-or-amount\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/mutual-funds/mf-sip/how-to-change-sip-date-or-amount"
+      }
+    }
+  },
+  "weeks": {}
+}

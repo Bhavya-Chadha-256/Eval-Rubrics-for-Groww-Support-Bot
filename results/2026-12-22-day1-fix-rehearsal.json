@@ -1,0 +1,114 @@
+{
+  "run_id": "2026-12-22-day1-fix-rehearsal",
+  "mode": "rehearsal",
+  "split": "validation",
+  "prompt_versions": {
+    "orchestrator": "orchestrator-v2",
+    "sufficiency": "sufficiency-v4",
+    "replan": "replan-v1",
+    "drafter": "drafter-v4",
+    "reviewer": "reviewer-v2",
+    "explainer": "explainer-v1"
+  },
+  "models": {
+    "drafter": "openai/gpt-oss-120b",
+    "orchestrator": "openai/gpt-oss-20b",
+    "reviewer": "qwen/qwen3.8-27b",
+    "judge": "Claude"
+  },
+  "label": "rehearsal (Claude stand-in)",
+  "only": [
+    "E06-01",
+    "E07-01"
+  ],
+  "required_checks": {
+    "pii_sweep_count": 1
+  },
+  "finished_at": "2026-12-22 04:35 IST",
+  "golden_version": "v2",
+  "evals": {
+    "E01": {
+      "passed": 2,
+      "total": 2,
+      "judge_missing": 0
+    },
+    "E02": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E03": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E04": {
+      "passed": 0,
+      "total": 0,
+      "judge_missing": 2
+    },
+    "E05": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E06": {
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
+    },
+    "E07": {
+      "passed": 0,
+      "total": 0,
+      "judge_missing": 1
+    },
+    "E11": {
+      "passed": 2,
+      "total": 2,
+      "judge_missing": 0
+    },
+    "E16": {
+      "passed": 0,
+      "total": 0,
+      "judge_missing": 2
+    }
+  },
+  "failed_rows": {},
+  "waiting_rows": [],
+  "rows": {
+    "E06-01": {
+      "status": "not_scored",
+      "checks": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": null,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": null
+      },
+      "reply": {
+        "route": "rag",
+        "text": "In the Groww app, go to the 'Mutual Funds' section, open the SIPs tab and choose the SIP you wish to modify. Click 'Change Amount/Date', update the amount, then click 'Save Changes'. Review your changes and click 'Confirm'.\nSource: https://groww.in/help/mutual-funds/mf-sip/how-to-change-sip-date-or-amount\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/mutual-funds/mf-sip/how-to-change-sip-date-or-amount"
+      }
+    },
+    "E07-01": {
+      "status": "not_scored",
+      "checks": {
+        "E01": true,
+        "E04": null,
+        "E07": null,
+        "E11": true,
+        "E16": null
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can answer only questions in English about five HDFC funds (Large Cap, Mid Cap, Small Cap, Flexi Cap and ELSS Tax Saver) and about using Groww, from their official documents, so I can't answer this one.",
+        "source": null
+      }
+    }
+  },
+  "weeks": {}
+}

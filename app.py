@@ -459,7 +459,13 @@ def show_calibration(run: dict | None) -> None:
         '<div class="ms-scroll"><table class="ms-table"><thead><tr><th>The judge is asked</th>'
         "<th>Agreement with a person</th><th>False passes</th><th>False fails</th></tr></thead>"
         f"<tbody>{rows}</tbody></table></div>"
+        + version_html(run)
     )
+
+
+def version_html(run: dict | None) -> str:
+    version = (run or {}).get("judge_calibration_version")
+    return f'<p class="ms-note">Judge prompt: {escape(version)}.</p>' if version else ""
 
 
 def history_row_html(rubric: dict, runs: list[dict], run: dict) -> str:

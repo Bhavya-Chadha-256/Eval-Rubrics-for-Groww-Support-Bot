@@ -18,6 +18,15 @@ ROOT = Path(__file__).parent
 RESULTS_DIR = ROOT / "results"
 FIXTURES_DIR = ROOT / "fixtures"
 GOLDEN_PATH = ROOT / "golden_set.csv"
+FINDINGS_PATH = ROOT / "findings.yaml"
+CONTENTS = [
+    ("findings", "What each run found, and what changed"),
+    ("rubric", "The rubric: 25 evals, each with its pass rule and target"),
+    ("checks", "The three checks the course brief requires"),
+    ("questions", "Every question, in every phase"),
+    ("runs", "Every run so far"),
+    ("judge", "Can the judge be trusted?"),
+]
 MAIN_REPO = "https://github.com/Bhavya-Chadha-256/Multi-Agentic-RAG-Bot-for-Groww"
 
 NOT_RUN = "not run yet"
@@ -96,6 +105,8 @@ def eval_change(entry: dict, now: dict, before: dict) -> str:
 
 def run_change(rubric: dict, run: dict, previous: dict | None) -> str:
     """Compare a run with the previous run of the same mode and split."""
+    if run.get("only"):
+        return f"re-check of {len(run['only'])} questions, not compared"
     if previous is None:
         return "first run"
     changes = {
@@ -114,6 +125,7 @@ def previous_run(runs: list[dict], run: dict) -> dict | None:
         if other.get("finished_at", "") < run.get("finished_at", "")
         and other.get("mode") == run.get("mode")
         and other.get("split") == run.get("split")
+        and not other.get("only")
     ]
     return earlier[-1] if earlier else None
 
@@ -189,17 +201,99 @@ def tally_html(outcomes: dict[str, dict]) -> str:
     return f'<p class="ms-tally">{escape(", ".join(parts))}.</p>'
 
 
-def show_top(rubric: dict, run: dict | None, outcomes: dict[str, dict]) -> None:
+def full_runs(runs: list[dict]) -> list[dict]:
+    """Runs over a whole set. A targeted re-check of a few questions never stands in for the latest score."""
+    return [run for run in runs if not run.get("only")]
+
+
+def step_result(step: dict) -> str:
+    run = step["run"]
+    if run is None:
+        return "Not run yet"
+    states = [record.get("status") for record in (run.get("rows") or {}).values()]
+    ran = len(states) - states.count("not_run")
+    return f"{states.count('pass')} of {ran} questions passed" if ran else "per-question results not recorded"
+
+
+def timeline_html(runs: list[dict]) -> str:
+    """How far testing has got: each phase in order, done or still to come."""
+    items = []
+    for number, step in enumerate(phases(runs), start=1):
+        state = "is-done" if step["run"] is not None else "is-next"
+        items.append(
+            f'<li class="ms-step {state}"><span class="ms-step-n">{number}</span>'
+            f'<span class="ms-step-name">{escape(step["name"])}</span>'
+            f'<span class="ms-step-when">{escape(step["when"])}</span>'
+            f'<span class="ms-step-result">{escape(step_result(step))}</span></li>'
+        )
+    return (
+        '<h2 class="ms-h3 ms-timeline-title">How far testing has got</h2>'
+        f'<ol class="ms-timeline">{"".join(items)}</ol>'
+    )
+
+
+def contents_html() -> str:
+    links = "".join(f'<li><a href="#{key}">{escape(title)}</a></li>' for key, title in CONTENTS)
+    return f'<nav class="ms-contents" aria-label="On this page"><p>On this page</p><ul>{links}</ul></nav>'
+
+
+def load_findings() -> list[dict]:
+    if not FINDINGS_PATH.exists():
+        return []
+    return (yaml.safe_load(FINDINGS_PATH.read_text(encoding="utf-8")) or {}).get("runs") or []
+
+
+def finding_list(title: str, items: list[str], css: str) -> str:
+    if not items:
+        return ""
+    points = "".join(f"<li>{escape(item)}</li>" for item in items)
+    return f'<div class="ms-notes {css}"><h4>{escape(title)}</h4><ul>{points}</ul></div>'
+
+
+def finding_html(entry: dict, finished: dict[str, str]) -> str:
+    when = finished.get(entry.get("run_id", ""), "")
+    notes = (
+        finding_list("Found", entry.get("found") or [], "is-found")
+        + finding_list("Changed", entry.get("changed") or [], "is-changed")
+        + finding_list("Still open", entry.get("open") or [], "is-open")
+    )
+    return (
+        '<article class="ms-finding">'
+        f'<header><h3>{escape(entry.get("title", ""))}</h3><p class="ms-when">{escape(when)}</p></header>'
+        f'<div><p class="ms-finding-summary">{escape(entry.get("summary", ""))}</p>'
+        f'<div class="ms-notes-row">{notes}</div></div></article>'
+    )
+
+
+def show_findings(runs: list[dict]) -> None:
+    entries = load_findings()
+    heading = '<h2 class="ms-h2" id="findings">What each run found, and what changed</h2>'
+    if not entries:
+        render(heading + "<p>No run has been written up yet.</p>")
+        return
+    finished = {run.get("run_id", ""): run.get("finished_at", "") for run in runs}
+    render(
+        heading
+        + '<p class="ms-note">Each run is followed by the fixes it led to. Newest first. Findings are '
+        "written before the next run, so a later run shows whether a fix worked.</p>"
+        + "".join(finding_html(entry, finished) for entry in reversed(entries))
+    )
+
+
+def show_top(rubric: dict, run: dict | None, outcomes: dict[str, dict], runs: list[dict]) -> None:
     render(
         '<h1 class="ms-title">Groww support bot mark sheet</h1>'
         "<p>How the bot is tested, and how it scored. Each of the 25 evals has one pass rule and "
         "one target, both fixed before any test ran. "
         f'The bot itself is in the <a href="{MAIN_REPO}">main project</a>.</p>'
         + status_html(run)
+        + timeline_html(runs)
+        + '<h2 class="ms-h3 ms-timeline-title">The mark sheet, latest full run</h2>'
         + meta_html(run)
         + sheet_html(rubric, outcomes)
         + legend_html()
         + tally_html(outcomes)
+        + contents_html()
     )
 
 
@@ -229,7 +323,7 @@ def row_html(entry: dict, outcome: dict) -> str:
 
 def show_rubric(rubric: dict, outcomes: dict[str, dict]) -> None:
     parts = [
-        '<h2 class="ms-h2">The rubric</h2>',
+        '<h2 class="ms-h2" id="rubric">The rubric</h2>',
         '<p class="ms-note">The bar shows the score; the black mark on it is the target. A score '
         "counts every test row the check applies to, not only the rows written for that eval.</p>",
     ]
@@ -313,7 +407,7 @@ def show_required_checks(rubric: dict, run: dict | None, outcomes: dict[str, dic
         for title, items in columns.items()
     )
     render(
-        '<h2 class="ms-h2">The three checks the course brief requires</h2>'
+        '<h2 class="ms-h2" id="checks">The three checks the course brief requires</h2>'
         f'<div class="ms-checks">{blocks}</div>'
     )
 
@@ -335,7 +429,7 @@ def show_calibration(run: dict | None) -> None:
     calibration = (run or {}).get("judge_calibration") or {}
     rows = "".join(calibration_row_html(name, calibration.get(key)) for key, name in CRITERIA.items())
     render(
-        '<h2 class="ms-h2">Can the judge be trusted?</h2>'
+        '<h2 class="ms-h2" id="judge">Can the judge be trusted?</h2>'
         "<p>Claude judges meaning and tone, which code cannot check. Before its verdicts count, a "
         "person labels 30 outputs and the two are compared. The judge is accepted at 90% agreement "
         "or more, with at most one false pass on faithfulness.</p>"
@@ -350,7 +444,7 @@ def history_row_html(rubric: dict, runs: list[dict], run: dict) -> str:
     cells = [
         run.get("finished_at", ""),
         run.get("mode", ""),
-        run.get("split", ""),
+        f"{len(run['only'])} questions" if run.get("only") else run.get("split", ""),
         f"{marks.count('pass')} of {len(marks)}",
         marks.count("fail"),
         marks.count(NOT_SCORED) + marks.count(NOT_RUN),
@@ -360,7 +454,7 @@ def history_row_html(rubric: dict, runs: list[dict], run: dict) -> str:
 
 
 def show_history(rubric: dict, runs: list[dict]) -> None:
-    heading = '<h2 class="ms-h2">Every run so far</h2>'
+    heading = '<h2 class="ms-h2" id="runs">Every run so far</h2>'
     if not runs:
         render(
             heading
@@ -391,7 +485,10 @@ SET_USE = {
     "validation": "Rehearsal runs, then the live validation on the app's real models.",
     "test": "Run once, live, after submission, when prompts and models are frozen.",
 }
-PLANNED = [("live", "validation", "Live validation"), ("live", "test", "Blind test")]
+PLANNED = [
+    ("live", "validation", "Live validation", "Day 1, on the app's real models"),
+    ("live", "test", "Blind test", "After submission, once prompts and models are frozen"),
+]
 ROW_MARK = {
     "pass": ("is-pass", "P", "passed"),
     "fail": ("is-fail", "F", "failed"),
@@ -432,8 +529,8 @@ def phases(runs: list[dict]) -> list[dict]:
         )
     done = {(run.get("mode"), run.get("split")) for run in runs}
     named += [
-        {"name": name, "run": None, "when": "not run yet"}
-        for mode, split, name in PLANNED
+        {"name": name, "run": None, "when": when}
+        for mode, split, name, when in PLANNED
         if (mode, split) not in done
     ]
     return named
@@ -579,7 +676,7 @@ def show_question(golden: list[dict], steps: list[dict]) -> None:
 
 
 def show_questions(runs: list[dict]) -> None:
-    heading = '<h2 class="ms-h2">Every question, in every phase</h2>'
+    heading = '<h2 class="ms-h2" id="questions">Every question, in every phase</h2>'
     golden = load_golden()
     if not golden:
         render(heading + "<p>The test questions have not been written yet.</p>")
@@ -624,14 +721,16 @@ def main() -> None:
     streamlit.html(f"<style>{(ROOT / 'style.css').read_text(encoding='utf-8')}</style>")
     rubric = with_brief_names(load_rubric())
     runs = choose_runs()
-    latest = runs[-1] if runs else None
+    complete = full_runs(runs)
+    latest = complete[-1] if complete else None
     outcomes = {entry["id"]: eval_outcome(entry, latest) for entry in rubric["evals"]}
-    show_top(rubric, latest, outcomes)
+    show_top(rubric, latest, outcomes, runs)
+    show_findings(runs)
     show_rubric(rubric, outcomes)
     show_required_checks(rubric, latest, outcomes)
-    show_calibration(latest)
-    show_history(rubric, runs)
     show_questions(runs)
+    show_history(rubric, runs)
+    show_calibration(latest)
 
 
 if __name__ == "__main__":

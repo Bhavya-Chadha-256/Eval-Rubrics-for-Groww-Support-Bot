@@ -117,13 +117,56 @@
 .ms-table td { padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .ms-scroll { overflow-x: auto; }
 
+/* How far testing has got: the phases in order */
+.ms-h3.ms-timeline-title { margin-top: 2.2rem; }
+.ms-timeline { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0 1.1rem; margin: 0.6rem 0 0 !important; padding: 0 !important; font-family: var(--sans); }
+.ms-step { display: flex; flex-direction: column; gap: 0.1rem; margin: 0 !important; padding: 0.6rem 0 0 !important;
+  border-top: 4px solid var(--ink); }
+.ms-step.is-next { border-top-style: dashed; border-top-color: var(--unrun); color: #4A5468; }
+.ms-step-n { font-stretch: 75%; font-weight: 760; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.ms-step-name { font-weight: 640; font-size: 0.98rem; line-height: 1.25; margin-top: 0.3rem; }
+.ms-step-when { font-size: 0.84rem; color: #4A5468; }
+.ms-step-result { font-size: 0.88rem; font-weight: 560; margin-top: 0.15rem; font-variant-numeric: tabular-nums; }
+.ms-step.is-done .ms-step-result { color: var(--pass); }
+
+/* On this page */
+.ms-contents { margin: 2.4rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); font-family: var(--sans); }
+.ms-contents p { font-family: var(--sans) !important; font-weight: 640; font-size: 0.95rem; margin: 0 0 0.4rem !important; }
+.ms-contents ul { list-style: none; columns: 2 20rem; column-gap: 2.4rem; margin: 0 !important; padding: 0 !important; }
+.ms-contents li { margin: 0 !important; padding: 0.22rem 0 !important; font-size: 0.98rem; break-inside: avoid; }
+
+/* What each run found, and what changed */
+.ms-finding { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.4rem 2rem;
+  padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+.ms-finding:last-child { border-bottom: 1px solid var(--rule); }
+.ms-finding h3 { font-family: var(--sans); font-stretch: 100%; font-weight: 700; font-size: 1.15rem;
+  line-height: 1.25; margin: 0 !important; padding: 0 !important; }
+.ms-finding .ms-when { font-family: var(--sans); font-size: 0.86rem; color: #4A5468; margin: 0.25rem 0 0 !important; }
+.ms p.ms-finding-summary { margin: 0 0 0.9rem; max-width: 70ch; }
+.ms-notes-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem 1.8rem; }
+.ms-notes { padding-left: 0.85rem; border-left: 3px solid var(--rule); }
+.ms-notes.is-found { border-left-color: var(--fail); }
+.ms-notes.is-changed { border-left-color: var(--pass); }
+.ms-notes.is-open { border-left-color: var(--caution); }
+.ms-notes h4 { font-family: var(--sans); font-weight: 680; font-size: 0.95rem; margin: 0 0 0.35rem !important;
+  padding: 0 !important; }
+.ms-notes.is-found h4 { color: var(--fail); }
+.ms-notes.is-changed h4 { color: var(--pass); }
+.ms-notes.is-open h4 { color: var(--caution); }
+.ms-notes ul { margin: 0 !important; padding: 0 0 0 1.05rem !important; }
+.ms-notes li { font-family: var(--serif); font-size: 0.98rem; line-height: 1.5; margin: 0 0 0.45rem !important; }
+
 @media (max-width: 760px) {
   .ms-cells { grid-template-columns: repeat(6, 2.7rem); }
   .ms-cell { width: 2.7rem; height: 2.7rem; }
   .ms-row { grid-template-columns: 2.8rem minmax(0, 1fr); }
   .ms-row .ms-grader, .ms-row .ms-result { grid-column: 2; }
   .ms-checks { grid-template-columns: 1fr; }
+  .ms-finding { grid-template-columns: 1fr; }
 }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
 
 /* Every question, in every phase */
 .ms-when { font-weight: 400; color: #4A5468; font-size: 0.85rem; }

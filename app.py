@@ -65,10 +65,20 @@ def eval_outcome(entry: dict, run: dict | None) -> dict:
         return {"mark": NOT_RUN, "score": NOT_RUN, "rate": None, "total": 0}
     if "judge" in entry["grader"].lower() and result.get("judge_missing", 0) > 0:
         missing = result["judge_missing"]
-        return {"mark": NOT_SCORED, "score": f"{missing} judge verdict(s) missing", "rate": None, "total": total}
+        return {
+            "mark": NOT_SCORED,
+            "score": f"{missing} judge verdict(s) missing",
+            "rate": None,
+            "total": total,
+        }
     rate = result.get("passed", 0) / total
     mark = "pass" if rate >= entry["min_rate"] else "fail"
-    return {"mark": mark, "score": f"{result.get('passed', 0)} of {total} ({rate:.0%})", "rate": rate, "total": total}
+    return {
+        "mark": mark,
+        "score": f"{result.get('passed', 0)} of {total} ({rate:.0%})",
+        "rate": rate,
+        "total": total,
+    }
 
 
 def eval_change(entry: dict, now: dict, before: dict) -> str:
@@ -99,7 +109,8 @@ def run_change(rubric: dict, run: dict, previous: dict | None) -> str:
 
 def previous_run(runs: list[dict], run: dict) -> dict | None:
     earlier = [
-        other for other in runs
+        other
+        for other in runs
         if other.get("finished_at", "") < run.get("finished_at", "")
         and other.get("mode") == run.get("mode")
         and other.get("split") == run.get("split")
@@ -141,8 +152,10 @@ def meta_html(run: dict | None) -> str:
 def cell_html(entry: dict, outcome: dict) -> str:
     label = f"{entry['id']}: {entry['eval']}. {outcome['score']}, {STATE_WORDS[outcome['mark']]}."
     number = entry["id"][1:]
-    return (f'<span class="ms-cell {STATE_CLASS[outcome["mark"]]}" role="img" '
-            f'title="{escape(label)}" aria-label="{escape(label)}">{number}</span>')
+    return (
+        f'<span class="ms-cell {STATE_CLASS[outcome["mark"]]}" role="img" '
+        f'title="{escape(label)}" aria-label="{escape(label)}">{number}</span>'
+    )
 
 
 def sheet_html(rubric: dict, outcomes: dict[str, dict]) -> str:
@@ -150,10 +163,13 @@ def sheet_html(rubric: dict, outcomes: dict[str, dict]) -> str:
     for group in rubric["groups"]:
         cells = "".join(
             cell_html(entry, outcomes[entry["id"]])
-            for entry in rubric["evals"] if entry["group"] == group["key"]
+            for entry in rubric["evals"]
+            if entry["group"] == group["key"]
         )
-        groups.append(f'<div><p class="ms-group-name">{escape(group["title"])}</p>'
-                      f'<div class="ms-cells">{cells}</div></div>')
+        groups.append(
+            f'<div><p class="ms-group-name">{escape(group["title"])}</p>'
+            f'<div class="ms-cells">{cells}</div></div>'
+        )
     return f'<div class="ms-sheet">{"".join(groups)}</div>'
 
 
@@ -179,16 +195,21 @@ def show_top(rubric: dict, run: dict | None, outcomes: dict[str, dict]) -> None:
         "<p>How the bot is tested, and how it scored. Each of the 25 evals has one pass rule and "
         "one target, both fixed before any test ran. "
         f'The bot itself is in the <a href="{MAIN_REPO}">main project</a>.</p>'
-        + status_html(run) + meta_html(run)
-        + sheet_html(rubric, outcomes) + legend_html() + tally_html(outcomes)
+        + status_html(run)
+        + meta_html(run)
+        + sheet_html(rubric, outcomes)
+        + legend_html()
+        + tally_html(outcomes)
     )
 
 
 def gauge_html(rate: float | None, target: float, mark: str) -> str:
     width = 0 if rate is None else round(rate * 100, 1)
-    return (f'<div class="ms-gauge" aria-hidden="true">'
-            f'<div class="ms-fill {STATE_CLASS[mark]}" style="width:{width}%"></div>'
-            f'<div class="ms-tick" style="left:{round(target * 100, 1)}%"></div></div>')
+    return (
+        f'<div class="ms-gauge" aria-hidden="true">'
+        f'<div class="ms-fill {STATE_CLASS[mark]}" style="width:{width}%"></div>'
+        f'<div class="ms-tick" style="left:{round(target * 100, 1)}%"></div></div>'
+    )
 
 
 def row_html(entry: dict, outcome: dict) -> str:
@@ -201,7 +222,7 @@ def row_html(entry: dict, outcome: dict) -> str:
         f'<div class="ms-grader"><b>{escape(entry["grader"])}</b>{escape(entry["brief_names"])}</div>'
         f'<div class="ms-result">{gauge_html(outcome["rate"], entry["min_rate"], outcome["mark"])}'
         f'<div class="ms-score"><strong class="{state}">{escape(outcome["score"])}</strong>'
-        f'<span>target {escape(entry["target"])}</span></div></div>'
+        f"<span>target {escape(entry['target'])}</span></div></div>"
         "</div>"
     )
 
@@ -216,7 +237,8 @@ def show_rubric(rubric: dict, outcomes: dict[str, dict]) -> None:
         parts.append(f'<h3 class="ms-h3">{escape(group["title"])}</h3>')
         parts.extend(
             row_html(entry, outcomes[entry["id"]])
-            for entry in rubric["evals"] if entry["group"] == group["key"]
+            for entry in rubric["evals"]
+            if entry["group"] == group["key"]
         )
     render("".join(parts))
 
@@ -233,7 +255,8 @@ def list_html(items: list[tuple[str, str]]) -> str:
 def feasibility_items(rubric: dict, outcomes: dict[str, dict]) -> list[tuple[str, str]]:
     return [
         (f"{entry['id']} {entry['eval']}", state_html(outcomes[entry["id"]]["mark"]))
-        for entry in rubric["evals"] if "F" in entry["brief"]
+        for entry in rubric["evals"]
+        if "F" in entry["brief"]
     ]
 
 
@@ -289,8 +312,10 @@ def show_required_checks(rubric: dict, run: dict | None, outcomes: dict[str, dic
         f'<div class="ms-check"><h3 class="ms-h3">{escape(title)}</h3>{list_html(items)}</div>'
         for title, items in columns.items()
     )
-    render('<h2 class="ms-h2">The three checks the course brief requires</h2>'
-           f'<div class="ms-checks">{blocks}</div>')
+    render(
+        '<h2 class="ms-h2">The three checks the course brief requires</h2>'
+        f'<div class="ms-checks">{blocks}</div>'
+    )
 
 
 def calibration_row_html(name: str, result: dict | None) -> str:
@@ -300,8 +325,10 @@ def calibration_row_html(name: str, result: dict | None) -> str:
     mark = "pass" if result["agreement"] >= CALIBRATION_TARGET else "fail"
     gauge = gauge_html(result["agreement"], CALIBRATION_TARGET, mark)
     agreement = state_html(mark, f"{result['agreement']:.0%} of {result.get('labelled', 30)} labels")
-    return (f"<tr><td>{escape(name)}</td><td>{gauge}{agreement}</td>"
-            f"<td>{result['false_passes']}</td><td>{result['false_fails']}</td></tr>")
+    return (
+        f"<tr><td>{escape(name)}</td><td>{gauge}{agreement}</td>"
+        f"<td>{result['false_passes']}</td><td>{result['false_fails']}</td></tr>"
+    )
 
 
 def show_calibration(run: dict | None) -> None:
@@ -321,8 +348,11 @@ def show_calibration(run: dict | None) -> None:
 def history_row_html(rubric: dict, runs: list[dict], run: dict) -> str:
     marks = [eval_outcome(entry, run)["mark"] for entry in rubric["evals"]]
     cells = [
-        run.get("finished_at", ""), run.get("mode", ""), run.get("split", ""),
-        f"{marks.count('pass')} of {len(marks)}", marks.count("fail"),
+        run.get("finished_at", ""),
+        run.get("mode", ""),
+        run.get("split", ""),
+        f"{marks.count('pass')} of {len(marks)}",
+        marks.count("fail"),
         marks.count(NOT_SCORED) + marks.count(NOT_RUN),
         run_change(rubric, run, previous_run(runs, run)),
     ]
@@ -332,31 +362,243 @@ def history_row_html(rubric: dict, runs: list[dict], run: dict) -> str:
 def show_history(rubric: dict, runs: list[dict]) -> None:
     heading = '<h2 class="ms-h2">Every run so far</h2>'
     if not runs:
-        render(heading + "<p>No runs yet. Each judged run adds a row here, and earlier rows are never changed.</p>")
+        render(
+            heading
+            + "<p>No runs yet. Each judged run adds a row here, and earlier rows are never changed.</p>"
+        )
         return
-    names = ["Finished", "Mode", "Rows", "At target", "Below target", "Not scored or not run",
-             "Against the run before"]
+    names = [
+        "Finished",
+        "Mode",
+        "Rows",
+        "At target",
+        "Below target",
+        "Not scored or not run",
+        "Against the run before",
+    ]
     head = "".join(f"<th>{escape(name)}</th>" for name in names)
     rows = "".join(history_row_html(rubric, runs, run) for run in reversed(runs))
-    render(heading + '<p class="ms-note">A run is compared with the previous run of the same mode and rows.</p>'
-           f'<div class="ms-scroll"><table class="ms-table"><thead><tr>{head}</tr></thead>'
-           f"<tbody>{rows}</tbody></table></div>")
+    render(
+        heading + '<p class="ms-note">A run is compared with the previous run of the same mode and rows.</p>'
+        f'<div class="ms-scroll"><table class="ms-table"><thead><tr>{head}</tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>"
+    )
 
 
-def show_golden_set() -> None:
-    heading = '<h2 class="ms-h2">The golden set</h2>'
+SETS = {"train": "Train", "validation": "Validation", "test": "Blind test"}
+SET_USE = {
+    "train": "Examples and tuning. Never used to report a score.",
+    "validation": "Rehearsal runs, then the live validation on the app's real models.",
+    "test": "Run once, live, after submission, when prompts and models are frozen.",
+}
+PLANNED = [("live", "validation", "Live validation"), ("live", "test", "Blind test")]
+ROW_MARK = {
+    "pass": ("is-pass", "P", "passed"),
+    "fail": ("is-fail", "F", "failed"),
+    "not_scored": ("is-unscored", "?", "judge verdict missing"),
+    "waiting": ("is-unscored", "W", "waiting for a model answer"),
+    "not_graded": ("is-unrun", "–", "ran, no check applies"),
+    "not_run": ("is-unrun", "", "not in this run"),
+}
+WITHHELD = "Withheld until the blind run"
+
+
+def load_golden() -> list[dict]:
     with GOLDEN_PATH.open(newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
-    if not rows:
-        render(heading + "<p>The test questions have not been written yet. They are written from the "
-               "official source documents before the bot exists, so the expected answers cannot be "
-               "shaped by what the bot says.</p>")
+        return list(csv.DictReader(handle))
+
+
+def phase_name(run: dict, number: int) -> str:
+    kind = "Rehearsal" if run.get("mode") == "rehearsal" else "Live"
+    split = SETS.get(run.get("split", ""), run.get("split", ""))
+    return f"{kind} {number}, {split.lower()}"
+
+
+def phases(runs: list[dict]) -> list[dict]:
+    """Every run so far, oldest first, then the planned phases that have not happened yet."""
+    counts: dict[str, int] = {}
+    named = []
+    for run in runs:
+        counts[run.get("mode", "")] = counts.get(run.get("mode", ""), 0) + 1
+        named.append(
+            {
+                "name": phase_name(run, counts[run.get("mode", "")]),
+                "run": run,
+                "when": run.get("finished_at", ""),
+            }
+        )
+    done = {(run.get("mode"), run.get("split")) for run in runs}
+    named += [
+        {"name": name, "run": None, "when": "not run yet"}
+        for mode, split, name in PLANNED
+        if (mode, split) not in done
+    ]
+    return named
+
+
+def row_state(phase: dict, test_id: str) -> str:
+    run = phase["run"]
+    if run is None:
+        return "not_run"
+    return ((run.get("rows") or {}).get(test_id) or {}).get("status", "not_run")
+
+
+def mark_html(state: str, phase_name_text: str) -> str:
+    css, letter, words = ROW_MARK[state]
+    label = f"{phase_name_text}: {words}"
+    return (
+        f'<span class="ms-cell ms-mini {css}" role="img" title="{escape(label)}" '
+        f'aria-label="{escape(label)}">{letter}</span>'
+    )
+
+
+def set_row_html(golden: list[dict], key: str, steps: list[dict]) -> str:
+    ids = [row["test_id"] for row in golden if row.get("test_set") == key]
+    cells = []
+    for step in steps:
+        states = [row_state(step, test_id) for test_id in ids]
+        ran = len(ids) - states.count("not_run")
+        passed, failed = states.count("pass"), states.count("fail")
+        text = "not run" if ran == 0 else f"{ran} run, {passed} passed, {failed} failed"
+        cells.append(f"<td>{escape(text)}</td>")
+    return (
+        f"<tr><th scope='row'>{escape(SETS[key])} <span class='ms-when'>{len(ids)} questions</span>"
+        f"<br><span class='ms-when'>{escape(SET_USE[key])}</span></th>{''.join(cells)}</tr>"
+    )
+
+
+def phase_grid_html(golden: list[dict], steps: list[dict]) -> str:
+    """Sets down the side, phases across: how many of each set's questions each phase ran, and passed."""
+    head = "".join(
+        f"<th>{escape(step['name'])}<br><span class='ms-when'>{escape(step['when'])}</span></th>"
+        for step in steps
+    )
+    body = [set_row_html(golden, key, steps) for key in SETS]
+    return (
+        f'<div class="ms-scroll"><table class="ms-table ms-phases"><thead><tr><th>Set</th>{head}</tr></thead>'
+        f"<tbody>{''.join(body)}</tbody></table></div>"
+    )
+
+
+def question_text(row: dict) -> str:
+    return row.get("user_input") or WITHHELD
+
+
+def ledger_html(rows: list[dict], steps: list[dict]) -> str:
+    head = "".join(
+        f"<th class='ms-phase-col' title='{escape(step['name'])}'>{number}</th>"
+        for number, step in enumerate(steps, start=1)
+    )
+    body = []
+    for row in rows:
+        marks = "".join(
+            f"<td>{mark_html(row_state(step, row['test_id']), step['name'])}</td>" for step in steps
+        )
+        hidden = " ms-withheld" if not row.get("user_input") else ""
+        set_name = SETS.get(row.get("test_set", ""), "")
+        expected = row.get("expected_behavior", "") or WITHHELD
+        body.append(
+            f"<tr><td class='ms-tid'>{escape(row['test_id'])}</td><td>{escape(set_name)}</td>"
+            f"<td>{escape(row.get('test_type', ''))}</td>{marks}"
+            f"<td class='ms-q{hidden}'>{escape(question_text(row))}</td>"
+            f"<td class='ms-q'>{escape(expected)}</td></tr>"
+        )
+    return (
+        f'<div class="ms-scroll ms-ledger"><table class="ms-table"><thead><tr><th>ID</th><th>Set</th>'
+        f"<th>Case</th>{head}<th>Question or input</th><th>What should happen</th></tr></thead>"
+        f"<tbody>{''.join(body)}</tbody></table></div>"
+    )
+
+
+def phase_key_html(steps: list[dict]) -> str:
+    items = "".join(
+        f"<li><b>{number}</b> {escape(step['name'])} ({escape(step['when'])})</li>"
+        for number, step in enumerate(steps, start=1)
+    )
+    marks = "".join(
+        f"<li>{mark_html(state, words)} {escape(words)}</li>"
+        for state, (_css, _letter, words) in ROW_MARK.items()
+    )
+    return f'<ol class="ms-legend ms-phase-key">{items}</ol><ul class="ms-legend">{marks}</ul>'
+
+
+def filtered(golden: list[dict], steps: list[dict]) -> list[dict]:
+    columns = streamlit.columns(4)
+    chosen_set = columns[0].selectbox("Set", ["All", *SETS.values()])
+    evals = sorted({row["eval"] for row in golden})
+    chosen_eval = columns[1].selectbox("Eval", ["All", *evals])
+    latest = [step for step in steps if step["run"] is not None]
+    result = columns[2].selectbox("Result in the latest run", ["Any", "Passed", "Failed", "Not run"])
+    words = columns[3].text_input("Search the questions")
+    wanted = {"Passed": "pass", "Failed": "fail", "Not run": "not_run"}.get(result)
+    rows = []
+    for row in golden:
+        if chosen_set != "All" and SETS.get(row.get("test_set", "")) != chosen_set:
+            continue
+        if chosen_eval != "All" and row["eval"] != chosen_eval:
+            continue
+        if wanted and (row_state(latest[-1], row["test_id"]) if latest else "not_run") != wanted:
+            continue
+        if words and words.lower() not in (question_text(row) + row.get("expected_behavior", "")).lower():
+            continue
+        rows.append(row)
+    return rows
+
+
+def phase_record_html(step: dict, test_id: str) -> str:
+    record = ((step["run"] or {}).get("rows") or {}).get(test_id)
+    if not record:
+        return f"<p class='ms-note'><b>{escape(step['name'])}.</b> Not in this phase.</p>"
+    verdicts = record.get("checks", {}).items()
+    words = {True: "passed", False: "failed", None: "not scored"}
+    names = {entry["id"]: entry["eval"] for entry in load_rubric()["evals"]}
+    checks = "; ".join(f"{eval_id} {words[ok]} ({names.get(eval_id, '')})" for eval_id, ok in verdicts)
+    checks = checks or "no check applies"
+    reply = record.get("reply") or {}
+    said = f"<blockquote class='ms-reply'>{escape(reply.get('text', ''))}</blockquote>" if reply else ""
+    status = ROW_MARK[record["status"]][2]
+    return f"<p><b>{escape(step['name'])}: {escape(status)}.</b> {escape(checks)}.</p>{said}"
+
+
+def show_question(golden: list[dict], steps: list[dict]) -> None:
+    """One question in full: what it asks, what should happen, and what the bot did in each phase."""
+    visible = [row["test_id"] for row in golden if row.get("user_input")]
+    test_id = streamlit.selectbox("Open one question", visible, index=None, placeholder="Pick a question ID")
+    if not test_id:
         return
-    render(heading + f"<p>{len(rows)} test rows are published here. Planted personal-data values are "
-           "masked in this public copy, and the blind test rows are held back until the blind run is done.</p>")
-    streamlit.download_button("Download golden_set.csv", GOLDEN_PATH.read_bytes(),
-                              file_name="golden_set.csv", mime="text/csv")
-    streamlit.dataframe(rows[:10], hide_index=True)
+    row = next(item for item in golden if item["test_id"] == test_id)
+    parts = [
+        f"<h3 class='ms-h3'>{escape(test_id)}: {escape(question_text(row))}</h3>",
+        f"<p><b>What should happen.</b> {escape(row.get('expected_behavior', ''))}</p>",
+    ]
+    parts += [phase_record_html(step, test_id) for step in steps]
+    render("".join(parts))
+
+
+def show_questions(runs: list[dict]) -> None:
+    heading = '<h2 class="ms-h2">Every question, in every phase</h2>'
+    golden = load_golden()
+    if not golden:
+        render(heading + "<p>The test questions have not been written yet.</p>")
+        return
+    steps = phases(runs)
+    withheld = sum(1 for row in golden if not row.get("user_input"))
+    render(
+        heading + f"<p>All {len(golden)} questions in the golden set, split into three sets. The table below "
+        "shows each set against each phase of testing, then every question with its result in each phase. "
+        f"The {withheld} blind test questions are listed, but their text stays hidden until the blind run, "
+        "so nobody can tune the bot to them.</p>" + phase_grid_html(golden, steps)
+    )
+    rows = filtered(golden, steps)
+    render(
+        f"<p class='ms-tally'>{len(rows)} of {len(golden)} questions shown</p>"
+        + phase_key_html(steps)
+        + ledger_html(rows, steps)
+    )
+    show_question(golden, steps)
+    streamlit.download_button(
+        "Download golden_set.csv", GOLDEN_PATH.read_bytes(), file_name="golden_set.csv", mime="text/csv"
+    )
 
 
 def choose_runs() -> list[dict]:
@@ -386,7 +628,7 @@ def main() -> None:
     show_required_checks(rubric, latest, outcomes)
     show_calibration(latest)
     show_history(rubric, runs)
-    show_golden_set()
+    show_questions(runs)
 
 
 if __name__ == "__main__":

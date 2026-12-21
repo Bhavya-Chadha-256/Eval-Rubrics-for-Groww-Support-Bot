@@ -23,7 +23,7 @@ evals:
     eval: "Retrieval finds the right document"
     brief: "A"
     grader: "Code"
-    pass_rule: "expected_source is in the top 6 chunks"
+    pass_rule: "One of the expected_source IDs is in the top 6 chunks"
     target: "80% or more"
     min_rate: 0.8
   - id: E03

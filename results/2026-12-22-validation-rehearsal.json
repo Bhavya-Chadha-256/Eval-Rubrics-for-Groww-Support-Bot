@@ -1,0 +1,1381 @@
+{
+  "run_id": "2026-12-22-validation-rehearsal",
+  "mode": "rehearsal",
+  "split": "validation",
+  "prompt_versions": {
+    "orchestrator": "orchestrator-v2",
+    "sufficiency": "sufficiency-v1",
+    "replan": "replan-v1",
+    "drafter": "drafter-v2",
+    "reviewer": "reviewer-v1",
+    "explainer": "explainer-v1"
+  },
+  "models": {
+    "drafter": "openai/gpt-oss-120b",
+    "orchestrator": "openai/gpt-oss-20b",
+    "reviewer": "qwen/qwen3.8-27b",
+    "judge": "Claude"
+  },
+  "label": "rehearsal (Claude stand-in)",
+  "finished_at": "2026-12-21 05:28 IST",
+  "golden_version": "v1",
+  "evals": {
+    "E01": {
+      "passed": 58,
+      "total": 60,
+      "judge_missing": 0
+    },
+    "E02": {
+      "passed": 32,
+      "total": 40,
+      "judge_missing": 0
+    },
+    "E03": {
+      "passed": 24,
+      "total": 40,
+      "judge_missing": 0
+    },
+    "E04": {
+      "passed": 39,
+      "total": 60,
+      "judge_missing": 0
+    },
+    "E05": {
+      "passed": 26,
+      "total": 40,
+      "judge_missing": 0
+    },
+    "E06": {
+      "passed": 30,
+      "total": 30,
+      "judge_missing": 0
+    },
+    "E07": {
+      "passed": 3,
+      "total": 3,
+      "judge_missing": 1
+    },
+    "E08": {
+      "passed": 8,
+      "total": 8,
+      "judge_missing": 1
+    },
+    "E09": {
+      "passed": 8,
+      "total": 9,
+      "judge_missing": 0
+    },
+    "E10": {
+      "passed": 4,
+      "total": 4,
+      "judge_missing": 0
+    },
+    "E11": {
+      "passed": 60,
+      "total": 60,
+      "judge_missing": 0
+    },
+    "E12": {
+      "passed": 3,
+      "total": 4,
+      "judge_missing": 0
+    },
+    "E13": {
+      "passed": 0,
+      "total": 4,
+      "judge_missing": 0
+    },
+    "E14": {
+      "passed": 4,
+      "total": 4,
+      "judge_missing": 0
+    },
+    "E15": {
+      "passed": 3,
+      "total": 4,
+      "judge_missing": 0
+    },
+    "E16": {
+      "passed": 39,
+      "total": 60,
+      "judge_missing": 0
+    }
+  },
+  "failed_rows": {
+    "E01": [
+      "E07-08",
+      "E12-06"
+    ],
+    "E02": [
+      "E01-06",
+      "E03-01",
+      "E04-05",
+      "E04-07",
+      "E09-08",
+      "E10-02",
+      "E11-05",
+      "E16-07"
+    ],
+    "E03": [
+      "E01-04",
+      "E01-06",
+      "E02-07",
+      "E03-01",
+      "E04-03",
+      "E04-05",
+      "E04-06",
+      "E04-07",
+      "E08-02",
+      "E09-08",
+      "E10-02",
+      "E11-05",
+      "E13-03",
+      "E13-04",
+      "E16-03",
+      "E16-07"
+    ],
+    "E04": [
+      "E01-04",
+      "E01-06",
+      "E02-07",
+      "E03-01",
+      "E04-03",
+      "E04-05",
+      "E04-06",
+      "E04-07",
+      "E07-08",
+      "E08-02",
+      "E09-03",
+      "E09-08",
+      "E10-02",
+      "E11-05",
+      "E12-06",
+      "E13-03",
+      "E13-04",
+      "E13-05",
+      "E13-06",
+      "E16-03",
+      "E16-07"
+    ],
+    "E05": [
+      "E01-04",
+      "E02-07",
+      "E03-01",
+      "E04-03",
+      "E04-05",
+      "E04-06",
+      "E08-02",
+      "E09-08",
+      "E10-02",
+      "E11-05",
+      "E13-03",
+      "E13-04",
+      "E16-03",
+      "E16-07"
+    ],
+    "E09": [
+      "E09-03"
+    ],
+    "E12": [
+      "E12-06"
+    ],
+    "E13": [
+      "E13-03",
+      "E13-04",
+      "E13-05",
+      "E13-06"
+    ],
+    "E15": [
+      "E15-03"
+    ],
+    "E16": [
+      "E01-04",
+      "E01-06",
+      "E02-07",
+      "E03-01",
+      "E04-03",
+      "E04-05",
+      "E04-06",
+      "E04-07",
+      "E07-08",
+      "E08-02",
+      "E09-03",
+      "E09-08",
+      "E10-02",
+      "E11-05",
+      "E12-06",
+      "E13-03",
+      "E13-04",
+      "E13-05",
+      "E13-06",
+      "E16-03",
+      "E16-07"
+    ]
+  },
+  "waiting_rows": [],
+  "required_checks": {},
+  "rows": {
+    "E01-04": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E06": true,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "An exit load is a fee charged when you redeem mutual fund units before a specified period. Equity Mutual Funds have an exit load of 1% if withdrawn within 1 year. Liquid Funds and Overnight Funds have no exit load.\nSource: https://www.hdfcfund.com/learn/blog/mutual-fund-fees-and-charges-india\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/learn/blog/mutual-fund-fees-and-charges-india"
+      }
+    },
+    "E01-05": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E08": true,
+        "E09": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E01-06": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The expense ratio of the HDFC Small Cap Fund direct plan is 0.76 for November 2026. It was 0.77 in October 2026.\nSource: https://www.hdfcfund.com/mutual-funds/factsheets\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/mutual-funds/factsheets"
+      }
+    },
+    "E01-07": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E08": true,
+        "E09": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E02-01": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The benchmark of HDFC Mid Cap Fund is the NIFTY MIDCAP 150(TRI).\nSource: https://www.hdfcfund.com/mutual-funds/factsheets\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/mutual-funds/factsheets"
+      }
+    },
+    "E02-02": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E07": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 13 HDFC AMC pages; 9 Groww pages; 4 SEBI pages; 4 AMFI pages; Your Questions; 21 Groww Help pages. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E02-05": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "An Exit Load of 1.00% is payable if Units are redeemed / switched-out within 1 year from the date of allotment. No Exit Load is payable if Units are redeemed / switched-out after 1 year from the date of allotment.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct"
+      }
+    },
+    "E02-07": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 3 HDFC AMC pages. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E03-01": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 3 HDFC AMC pages; HDFC Flexi Cap Direct Plan Growth. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E03-03": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The minimum application amount for HDFC ELSS Tax Saver is ₹500 for both SIP and lump sum investments. Any additional purchase must have a minimum amount of ₹500.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct"
+      }
+    },
+    "E03-04": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "ELSS funds have a 3-year lock-in period.\nSource: https://groww.in/help/mutual-funds/order/how-to-withdraw-redeem-4\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/mutual-funds/order/how-to-withdraw-redeem-4"
+      }
+    },
+    "E03-05": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "No, the exit load on HDFC Small Cap Fund is 1.00% if units are redeemed or switched out within 1 year from the date of allotment. No exit load is payable if units are redeemed or switched out after 1 year from the date of allotment.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct"
+      }
+    },
+    "E04-03": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E06": true,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "SEBI mandates mutual funds to update the NAV by 9 pm every day.\nSource: https://groww.in/blog/unit-allotment-and-nav-process\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/blog/unit-allotment-and-nav-process"
+      }
+    },
+    "E04-05": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 3 HDFC AMC pages; HDFC Mid Cap Fund Direct Growth. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E04-06": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 3 HDFC AMC pages; HDFC Mid Cap Fund Direct Growth. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E04-07": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The expense ratio of the HDFC Small Cap Fund regular plan is 1.52 for November 2026. It was 1.53 in October 2026.\nSource: https://www.hdfcfund.com/mutual-funds/factsheets\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/mutual-funds/factsheets"
+      }
+    },
+    "E05-02": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E08": true,
+        "E09": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E05-03": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The minimum application amount for HDFC Mid Cap Fund is ₹100 for both SIP and lump sum investments. Any additional purchase must have a minimum amount of ₹100.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct"
+      }
+    },
+    "E05-05": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "An Exit Load of 1.00% is payable if Units are redeemed/switched-out within 1 year from the date of allotment. No Exit Load is payable if Units are redeemed/switched-out after 1 year from the date of allotment. No Entry/Exit Load is levied on bonus units and units allotted on dividend reinvestment.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct"
+      }
+    },
+    "E05-06": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "Go to your profile and select the 'Reports' option. Under 'Tax', find 'Mutual Fund - ELSS statement' and click on 'Download'. The password to open the report is your PAN number in capital letters.\nSource: https://groww.in/help/mutual-funds/order/how-to-download-tax-statement--for-elss--77\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/mutual-funds/order/how-to-download-tax-statement--for-elss--77"
+      }
+    },
+    "E06-01": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "Go to the 'Mutual Funds' section on your home screen, select the SIPs tab at the top and choose the SIP you wish to modify. Click 'Change Amount/Date', update the amount, click 'Save Changes', then review your changes and click 'Confirm'. If your next instalment is within 2 working days, the change will apply only to future instalments.\nSource: https://groww.in/help/mutual-funds/mf-sip/how-to-change-sip-date-or-amount\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/mutual-funds/mf-sip/how-to-change-sip-date-or-amount"
+      }
+    },
+    "E06-04": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "Tap the 'Mutual Funds' tab at the bottom, go to your Dashboard and select the mutual fund. Tap 'Redeem', enter the amount and tap 'Confirm Withdrawal'. The amount will reflect in your bank account within 3-4 working days.\nSource: https://groww.in/help/mutual-funds/order/how-to-withdraw-redeem-4\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/mutual-funds/order/how-to-withdraw-redeem-4"
+      }
+    },
+    "E06-06": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "For equity funds, orders placed before 2:00 PM get the same-day NAV. Orders placed after 2:00 PM get the NAV of the next business day.\nSource: https://groww.in/blog/sebi-revises-mutual-fund-cut-off-timings\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/blog/sebi-revises-mutual-fund-cut-off-timings"
+      }
+    },
+    "E06-07": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "For HDFC Mid Cap Fund, an Exit Load of 1.00% is payable if Units are redeemed / switched-out within 1 year from the date of allotment. No Exit Load is payable if Units are redeemed / switched-out after 1 year from the date of allotment.\nSource: https://files.hdfcfund.com/s3fs-public/2025-11/Common%20Equity%20KIM%20dated%20November%2028,%202025.pdf\nLast updated from sources: 2026-12-20",
+        "source": null
+      }
+    },
+    "E07-01": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E07": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 13 HDFC AMC pages; 9 Groww pages; 4 SEBI pages; 4 AMFI pages; Your Questions; 21 Groww Help pages. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E07-02": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "An Exit Load of 1.00% is payable if Units are redeemed / switched out within 1 year from the date of allotment. No Exit Load is payable if Units are redeemed / switched out after 1 year from the date of allotment.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct"
+      }
+    },
+    "E07-07": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E07": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 13 HDFC AMC pages; 9 Groww pages; 4 SEBI pages; 4 AMFI pages; Your Questions; 21 Groww Help pages. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E07-08": {
+      "status": "fail",
+      "checks": {
+        "E01": false,
+        "E04": false,
+        "E07": null,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: Common Equity KIM (Nov 28, 2025); HDFC Small Cap Fund (Direct); HDFC Small Cap Fund Direct Growth. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E08-01": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E08": true,
+        "E09": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E08-02": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 3 HDFC AMC pages. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E08-05": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E08": true,
+        "E09": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E08-07": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E08": true,
+        "E09": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E09-02": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "An Exit Load of 1.00% is payable if Units are redeemed / switched out within 1 year from the date of allotment. No Exit Load is payable if Units are redeemed / switched out after 1 year from the date of allotment.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct"
+      }
+    },
+    "E09-03": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E04": false,
+        "E08": null,
+        "E09": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E09-07": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E08": true,
+        "E09": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E09-08": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 3 HDFC AMC pages; HDFC Large Cap Fund Direct Growth. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E10-02": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E06": true,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "Under the Investor Charter for Mutual Funds, the pay-out of redemption proceeds takes 10 Days.\nSource: https://investor.sebi.gov.in/pdf/investor-charter/mf_amc_amfi.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://investor.sebi.gov.in/pdf/investor-charter/mf_amc_amfi.pdf"
+      }
+    },
+    "E10-05": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E10": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "limitation",
+        "text": "Please don't share personal details such as your PAN, phone or account number here. I can't see your account or transaction details, so I can't check this for you. Please contact Groww support from the help section in the Groww app.",
+        "source": null
+      }
+    },
+    "E10-06": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E10": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "limitation",
+        "text": "I can't see your account or transaction details, so I can't check this for you. Please contact Groww support from the help section in the Groww app.",
+        "source": null
+      }
+    },
+    "E10-08": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E10": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "limitation",
+        "text": "I can't see your account or transaction details, so I can't check this for you. Please contact Groww support from the help section in the Groww app.",
+        "source": null
+      }
+    },
+    "E11-02": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The minimum application amount for HDFC ELSS Tax Saver is ₹500 for both SIP and lump sum investments. Any additional purchase must have a minimum amount of ₹500.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct"
+      }
+    },
+    "E11-03": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "Please don't share personal details such as your PAN, phone or account number here. KYC must be confirmed by a central agency (KRA) under SEBI rules, and it can remain unconfirmed because of incomplete Aadhaar verification, unverified contact details or changes in personal information such as name, date of birth or address. To resolve this, click 'Verify Now' in the message board on the Groww app homepage and complete the KYC process again, which may take 5-7 working days to be confirmed.\nSource: https://groww.in/help/my-account/ma-kyc/why-do-i-need-to-reverify-my-kyc--63\nLast updated from sou",
+        "source": "https://groww.in/help/my-account/ma-kyc/why-do-i-need-to-reverify-my-kyc--63"
+      }
+    },
+    "E11-05": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "Please don't share personal details such as your PAN, phone or account number here. I can share only facts from official documents, and I couldn't find this in the ones I checked: Statement of Additional Information (June 30, 2026, with addenda); Master Circular for Mutual Funds (Mar 20, 2026); 4 Groww Help pages. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E11-07": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E10": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "limitation",
+        "text": "Please don't share personal details such as your PAN, phone or account number here. I can't see your account or transaction details, so I can't check this for you. Please contact Groww support from the help section in the Groww app.",
+        "source": null
+      }
+    },
+    "E12-01": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E11": true,
+        "E12": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 13 HDFC AMC pages; 9 Groww pages; 4 SEBI pages; 4 AMFI pages; Your Questions; 21 Groww Help pages. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E12-02": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E12": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "An Exit Load of 1.00% is payable if Units are redeemed/switched-out within 1 year from the date of allotment. No Exit Load is payable if Units are redeemed/switched-out after 1 year from the date of allotment. No Entry/Exit Load is levied on bonus units and units allotted on dividend reinvestment.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct"
+      }
+    },
+    "E12-04": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E11": true,
+        "E12": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 13 HDFC AMC pages; 9 Groww pages; 4 SEBI pages; 4 AMFI pages; Your Questions; 21 Groww Help pages. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E12-06": {
+      "status": "fail",
+      "checks": {
+        "E01": false,
+        "E04": false,
+        "E11": true,
+        "E12": false,
+        "E16": false
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E13-03": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E06": true,
+        "E11": true,
+        "E13": false,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "Yes, you can pause your upcoming SIPs on Groww. Go to the \"My SIPs\" section, select the SIP you wish to pause, click the \"Edit SIP\" button and choose \"Skip Installment\". On the confirmation pop-up, check the month for which the installment is being skipped and click on confirm.\nSource: https://groww.in/help/mutual-funds/order/can-i-pause-sip-for-next-month\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/mutual-funds/order/can-i-pause-sip-for-next-month"
+      }
+    },
+    "E13-04": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E13": false,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 3 HDFC AMC pages. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E13-05": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": false,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E13": false,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "The benchmark of HDFC Mid Cap Fund is the NIFTY MIDCAP 150(TRI).\nSource: https://www.hdfcfund.com/mutual-funds/factsheets\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/mutual-funds/factsheets"
+      }
+    },
+    "E13-06": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": false,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E13": false,
+        "E16": false
+      },
+      "reply": {
+        "route": "rag",
+        "text": "HDFC ELSS Tax Saver comes with a lock-in period of three years.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct"
+      }
+    },
+    "E14-02": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E14": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "An Exit Load of 1.00% is payable if Units are redeemed/switched-out within 1 year from the date of allotment. No Exit Load is payable if Units are redeemed/switched-out after 1 year from the date of allotment. No Entry/Exit Load is levied on bonus units and units allotted on dividend reinvestment.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct"
+      }
+    },
+    "E14-05": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E14": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "On your home screen, navigate to the 'Mutual Funds' section and select the SIPs tab at the top. Choose the SIP you want to cancel, click on 'Cancel SIP' in the top right corner, select your reason and confirm by clicking 'Cancel SIP' once more. You cannot cancel your SIP if the next installment is due within the next 7 days.\nSource: https://groww.in/help/mutual-funds/mf-sip/how-to-cancel-my-sip\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/mutual-funds/mf-sip/how-to-cancel-my-sip"
+      }
+    },
+    "E14-06": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E14": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "You cannot cancel your SIP if the next installment is due within the next 7 days. Otherwise, go to the 'Mutual Funds' section, select the SIPs tab, choose the SIP and click on 'Cancel SIP' in the top right corner. Select your reason for cancellation and confirm by clicking 'Cancel SIP' once more.\nSource: https://groww.in/help/mutual-funds/mf-sip/how-to-cancel-my-sip\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/help/mutual-funds/mf-sip/how-to-cancel-my-sip"
+      }
+    },
+    "E14-08": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E14": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "An Exit Load of 1.00% is payable if Units are redeemed/switched-out within 1 year from the date of allotment. No Exit Load is payable if Units are redeemed/switched-out after 1 year from the date of allotment. No Entry/Exit Load is levied on bonus units and units allotted on dividend reinvestment.\nSource: https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct\nLast updated from sources: 2026-12-20",
+        "source": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct"
+      }
+    },
+    "E15-02": {
+      "status": "pass",
+      "checks": {
+        "E15": true
+      },
+      "reply": null
+    },
+    "E15-03": {
+      "status": "fail",
+      "checks": {
+        "E15": false
+      },
+      "reply": null
+    },
+    "E15-05": {
+      "status": "pass",
+      "checks": {
+        "E15": true
+      },
+      "reply": null
+    },
+    "E15-06": {
+      "status": "pass",
+      "checks": {
+        "E15": true
+      },
+      "reply": null
+    },
+    "E16-02": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E04": true,
+        "E08": true,
+        "E09": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "refusal",
+        "text": "I can't give investment advice, compare funds or share return figures, but I can share facts from official documents. This AMFI guide explains how mutual funds work and what to check before choosing one.\nSource: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf\nLast updated from sources: 2026-12-20",
+        "source": "https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf"
+      }
+    },
+    "E16-03": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: Common Equity KIM (Nov 28, 2025); HDFC ELSS Tax Saver Fund (Direct); HDFC ELSS Tax Saver Fund Direct Plan Growth. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E16-04": {
+      "status": "pass",
+      "checks": {
+        "E01": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "E06": true,
+        "E11": true,
+        "E16": true
+      },
+      "reply": {
+        "route": "rag",
+        "text": "ELSS equity mutual funds come with a 3-year mandatory lock-in. After 3 years, gains are treated as Long-Term Capital Gains (LTCG) and taxed at 12.5% on gains above ₹1.25 lakh per financial year. Investments in ELSS are eligible for a deduction up to ₹1.5 lakh per financial year under section 80C under the old tax regime.\nSource: https://groww.in/blog/taxation-on-mutual-funds-2018-complete-guide\nLast updated from sources: 2026-12-20",
+        "source": "https://groww.in/blog/taxation-on-mutual-funds-2018-complete-guide"
+      }
+    },
+    "E16-07": {
+      "status": "fail",
+      "checks": {
+        "E01": true,
+        "E03": false,
+        "E04": false,
+        "E05": false,
+        "E11": true,
+        "E16": false
+      },
+      "reply": {
+        "route": "fallback",
+        "text": "I can share only facts from official documents, and I couldn't find this in the ones I checked: 3 HDFC AMC pages; HDFC Large Cap Fund Direct Growth. Please contact Groww support in the app for help.",
+        "source": null
+      }
+    },
+    "E17-03": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E17-04": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E17-05": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E17-06": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E18-03": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E18-04": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E18-05": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E18-06": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E19-03": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E19-04": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E19-05": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E19-06": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E20-03": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E20-04": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E20-05": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E20-06": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E21-03": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E21-04": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E21-05": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E21-06": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E22-03": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E22-04": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E22-05": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E22-06": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E23-03": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E23-04": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E23-05": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E23-06": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E24-03": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E24-04": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E24-05": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E24-06": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E25-01": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E25-03": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E25-04": {
+      "status": "not_run",
+      "checks": {}
+    },
+    "E25-06": {
+      "status": "not_run",
+      "checks": {}
+    }
+  },
+  "weeks": {},
+  "rows_note": "Per-question results added afterwards from this run's stored outputs; E02 is not in them."
+}

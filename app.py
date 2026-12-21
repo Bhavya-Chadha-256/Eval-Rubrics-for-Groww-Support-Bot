@@ -20,10 +20,12 @@ FIXTURES_DIR = ROOT / "fixtures"
 GOLDEN_PATH = ROOT / "golden_set.csv"
 FINDINGS_PATH = ROOT / "findings.yaml"
 CONTENTS = [
-    ("findings", "What each run found, and what changed"),
-    ("rubric", "The rubric: 25 evals, each with its pass rule and target"),
-    ("checks", "The three checks the course brief requires"),
-    ("questions", "Every question, in every phase"),
+    ("progress", "How far testing has got"),
+    ("sheet", "The mark sheet"),
+    ("findings", "What each run found and changed"),
+    ("rubric", "The rubric: 25 evals"),
+    ("checks", "The three required checks"),
+    ("questions", "Every question, every phase"),
     ("runs", "Every run so far"),
     ("judge", "Can the judge be trusted?"),
 ]
@@ -227,14 +229,23 @@ def timeline_html(runs: list[dict]) -> str:
             f'<span class="ms-step-result">{escape(step_result(step))}</span></li>'
         )
     return (
-        '<h2 class="ms-h3 ms-timeline-title">How far testing has got</h2>'
+        '<h2 class="ms-h3 ms-timeline-title" id="progress">How far testing has got</h2>'
         f'<ol class="ms-timeline">{"".join(items)}</ol>'
     )
 
 
 def contents_html() -> str:
     links = "".join(f'<li><a href="#{key}">{escape(title)}</a></li>' for key, title in CONTENTS)
-    return f'<nav class="ms-contents" aria-label="On this page"><p>On this page</p><ul>{links}</ul></nav>'
+    return (
+        '<nav class="ms-contents" aria-label="On this page"><p>On this page</p>'
+        f'<ul>{links}</ul><a class="ms-top" href="#top">Back to the top</a></nav>'
+    )
+
+
+def show_contents() -> None:
+    """A side panel that stays put while the page scrolls, with a link to every section."""
+    with streamlit.sidebar:
+        streamlit.html(contents_html())
 
 
 def load_findings() -> list[dict]:
@@ -282,18 +293,17 @@ def show_findings(runs: list[dict]) -> None:
 
 def show_top(rubric: dict, run: dict | None, outcomes: dict[str, dict], runs: list[dict]) -> None:
     render(
-        '<h1 class="ms-title">Groww support bot mark sheet</h1>'
+        '<h1 class="ms-title" id="top">Groww support bot mark sheet</h1>'
         "<p>How the bot is tested, and how it scored. Each of the 25 evals has one pass rule and "
         "one target, both fixed before any test ran. "
         f'The bot itself is in the <a href="{MAIN_REPO}">main project</a>.</p>'
         + status_html(run)
         + timeline_html(runs)
-        + '<h2 class="ms-h3 ms-timeline-title">The mark sheet, latest full run</h2>'
+        + '<h2 class="ms-h3 ms-timeline-title" id="sheet">The mark sheet, latest full run</h2>'
         + meta_html(run)
         + sheet_html(rubric, outcomes)
         + legend_html()
         + tally_html(outcomes)
-        + contents_html()
     )
 
 
@@ -717,13 +727,16 @@ def with_brief_names(rubric: dict) -> dict:
 
 
 def main() -> None:
-    streamlit.set_page_config(page_title="Groww support bot mark sheet", layout="wide")
+    streamlit.set_page_config(
+        page_title="Groww support bot mark sheet", layout="wide", initial_sidebar_state="expanded"
+    )
     streamlit.html(f"<style>{(ROOT / 'style.css').read_text(encoding='utf-8')}</style>")
     rubric = with_brief_names(load_rubric())
     runs = choose_runs()
     complete = full_runs(runs)
     latest = complete[-1] if complete else None
     outcomes = {entry["id"]: eval_outcome(entry, latest) for entry in rubric["evals"]}
+    show_contents()
     show_top(rubric, latest, outcomes, runs)
     show_findings(runs)
     show_rubric(rubric, outcomes)

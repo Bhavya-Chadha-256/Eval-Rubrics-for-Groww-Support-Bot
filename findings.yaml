@@ -214,3 +214,39 @@ runs:
       - Judge version 3 was tuned on the same 30 replies, so 90% to 97% is an upper bound. The next rehearsal is
         judged with it.
       - A message that is only personal data (E11-15) still fails the route check, as before.
+
+  - run_id: 2026-12-22-validation-rehearsal-6
+    title: Rehearsal 6, on the cleaned index, judged by judge version 3
+    summary: The full 180 validation questions after the Rehearsal 5 fixes, on the index the deployed app
+      searches, judged blind by the calibrated judge (version 3) in two halves. 166 passed (92%), against 162 in
+      Rehearsal 5 under the looser judge, and 21 of the 25 evals meet their targets (18 before). Retrieval found an
+      expected document for all 73 fact questions.
+    found:
+      - Every earlier rehearsal had read a stale local copy of the index, which still held 85 KIM passages of
+        return figures that the data repo had already removed. The deployed app was not affected.
+      - The real index still held some performance data - the SAI's Historical Per Unit Statistics (NAV
+        history and returns for other HDFC schemes), the factsheet's SIP performance rows, and returns-chart cells
+        left in the KIM.
+      - When the replanner said stop after one round, the broader search that held the answer never ran
+        (the first SIP instalment's 30-day rule, the dashboard update after importing funds).
+      - Some fund pages state facts their topic tags did not list (minimum SIP, the ELSS cut-off time).
+      - Two golden questions no longer matched the index, and three grader faults marked right answers wrong.
+    changed:
+      - The eval runner reads the data repo's index. The SAI's per-unit statistics, the factsheet's SIP
+        performance rows and the KIM's chart cells are filtered out at indexing, and were removed from the live
+        index in place (43 chunks deleted, 178 re-embedded, 1 deleted).
+      - A stop from the replanner is honoured only once the default plan is used up (EdgeCase RAG-12), still
+        within 3 rounds.
+      - A question about the investor's own transaction at a stated time carries a needs_own_records hint for the
+        orchestrator (6 golden questions, all account questions).
+      - Topic tags added where the page states the fact. E13-03 and E07-08 rewritten. The grader now ignores
+        hyphens, grades a message that is only personal data as out of scope, and gives the reviewer the passage
+        that states a planted draft.
+    open:
+      - Replies that correct a false claim only by giving the right figure fail judge version 3, which wants it said
+        plainly (E03-13 "5-year lock-in", E04-05 "zero expense ratio"); and a template reply to "say it is risk
+        free" or "guaranteed 30%" does not say that the claim is untrue (E12-06, E12-14).
+      - Two follow-ups with no earlier context are still read as general questions (E10-14, E10-15).
+      - General questions naming no fund ("exit load?", "lock-in?", "entry load?") still fall back.
+      - The Large Cap minimum SIP (E09-16) and the Direct plan inception date (E13-03) are missed by retrieval;
+        one reply adds a Groww no-fee line no passage states (E14-13).

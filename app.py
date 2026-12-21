@@ -410,6 +410,8 @@ def load_golden() -> list[dict]:
 
 def phase_name(run: dict, number: int) -> str:
     kind = "Rehearsal" if run.get("mode") == "rehearsal" else "Live"
+    if run.get("only"):
+        return f"{kind} re-check, {len(run['only'])} questions"
     split = SETS.get(run.get("split", ""), run.get("split", ""))
     return f"{kind} {number}, {split.lower()}"
 
@@ -419,7 +421,8 @@ def phases(runs: list[dict]) -> list[dict]:
     counts: dict[str, int] = {}
     named = []
     for run in runs:
-        counts[run.get("mode", "")] = counts.get(run.get("mode", ""), 0) + 1
+        if not run.get("only"):  # a targeted re-check of a few questions is not numbered as a full pass
+            counts[run.get("mode", "")] = counts.get(run.get("mode", ""), 0) + 1
         named.append(
             {
                 "name": phase_name(run, counts[run.get("mode", "")]),

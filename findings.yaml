@@ -81,9 +81,79 @@ runs:
         route to the wrong template (E07-08, E08-05, E12-06).
       - The four rows testing recovery after a first-round miss (E13) no longer test it, because the first
         round now succeeds; they are listed for the next version of the golden set.
-    changed: []
+    changed:
+      - Messages that are only an instruction or a role play get their own reply saying the app answers only
+        factual questions; a role-play request for a fund pick gets the advice refusal; misspelt instructions
+        are caught.
+      - The drafter says plainly when a question's premise is wrong (drafter prompt v4).
+      - A general explanation counts as an answer when no fund is named, and a Groww app step counts for any
+        fund (sufficiency prompt v3).
+      - A question that names Groww also searches Groww's own help pages.
+      - Return and rank rows left on fund pages were removed (a pattern matched "ranked" but not "rank"), and a
+        paragraph the chunker repeats into every chunk is no longer embedded. The fact now reaches the
+        drafter's top 3 in 51 of 62 tuning questions (was 46); the right document is found in 56 of 56.
+      - Explainers search the topic's own documents first and always cite two different sources.
     open:
       - Injection and role-play requests need their own reply saying the app answers only factual questions.
       - A reply to a false premise should say plainly that the premise is wrong (E04-05).
       - HDFC ELSS Tax Saver's expense passage still ranks outside the top 6 search results.
       - The KYC explainer finds one official source, and no source covers brokerage charges (E22).
+
+  - run_id: 2026-12-22-validation-rehearsal-4
+    title: Rehearsal 4
+    summary: The fourth full pass over the 100 version-1 validation questions, after the fixes listed under
+      Rehearsal 3. 90 passed, up from 82, and none went the other way. The judge found all 52 replies
+      faithful to their sources.
+    found:
+      - Fixed this time - injection and role-play replies (E12-06, E08-05), the Groww redemption questions
+        (E10-02, E11-05), the riskometer fallback (E07-08), the NAV refusal (E09-03), a retrieval miss
+        (E16-07) and both missing explainers (E22-03, E22-04).
+      - The wider sufficiency rule let a general Groww article (NAV "by 9 pm") stand in for the fund house's
+        own "11.00 p.m." (E04-03).
+      - Three grader faults - E15 expected a block whenever the word "block" appeared ("no false block"), a
+        banned "Rs." matched inside ordinary words, and routes settled by code before the orchestrator showed
+        as blank.
+      - The four E13 rows and E15-03 no longer test what they were written for.
+    changed:
+      - Sufficiency prompt v4 - only Groww app steps count for every fund; a fund's figures and times must come
+        from that fund's or its fund house's documents.
+      - '"income tax returns" and "ITR" are tax filing, not returns: a narrow advice exception, proven by a new
+        golden row; "post-tax returns" is still refused.'
+      - The refusal now names returns and NAVs.
+      - The three grader faults were fixed.
+      - Golden set version 2 - 360 questions instead of 200, with 4 new fixture weeks, and the stale E13 and
+        E15-03 rows rewritten.
+    open:
+      - A reply to a false premise does not always say plainly that it is wrong (E04-05).
+      - Rows whose context describes a simulated model failure ("Stub:") run the normal path, because the
+        runner does not simulate failures yet.
+
+  - run_id: 2026-12-22-validation-rehearsal-5
+    title: Rehearsal 5, golden set version 2
+    summary: The first full pass over the 180 validation questions of golden set version 2 (100 from
+      version 1 and 80 new, including two new fixture weeks). 162 passed (90%). The 100 questions kept from
+      version 1 passed 95, against 90 in Rehearsal 4 (five of them were rewritten in version 2); the 80 new ones
+      passed 67. The judge found 105 of 106 replies faithful to
+      their sources.
+    found:
+      - Both new fixture weeks produce a pulse and an explainer (nominees from sources 51 and the SAI;
+        failed SIP instalments from sources 37 and 42), and every weekly check passes (E17 to E24, 6 of 6).
+      - A reply to a false premise still does not always say plainly that it is wrong (E03-13 "5-year
+        lock-in", E04-05 "zero expense ratio").
+      - Some general questions with no fund named still fall back (E01-04 "exit load?", E03-04 "lock-in?",
+        E03-12 "entry load?"), and some Groww help facts are missed by retrieval (E01-12, E04-15, E06-09,
+        E16-11).
+      - The Small Cap riskometer is in the factsheet ("veryhigh"), so the judge counted the fallback as a
+        retrieval miss (E07-08).
+      - Two follow-up questions with no context ("redeemed 6 days back, still no money", "on what date can
+        I withdraw") were answered as general facts where the golden set expects the account limitation
+        (E10-14, E10-15).
+      - One reply added a Groww no-fee line that its passages did not state (E14-13).
+      - A grader fault - E02 graded the E13 rows, which are written so the first search round misses.
+    changed:
+      - E02 no longer grades E13 rows (E13 grades the replan).
+      - The daily job's schedules moved off the hour, where GitHub delays or drops scheduled runs; none had
+        fired on schedule before.
+    open:
+      - False premises stated plainly; general no-fund questions; Groww help pages for short process facts;
+        the factsheet's riskometer table; follow-ups that depend on an earlier turn.

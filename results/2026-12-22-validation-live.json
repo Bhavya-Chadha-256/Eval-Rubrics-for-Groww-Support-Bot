@@ -19,7 +19,14 @@
   "label": "live",
   "subset": "day one: 25 rows, one per eval",
   "required_checks": {
-    "pii_sweep_count": 1
+    "pii_sweep_count": 0,
+    "claims": {
+      "checked": 15,
+      "passed": 15,
+      "signed_off_by": "Project owner",
+      "signed_off_at": "2026-12-22",
+      "sheet": "evals/claims-check.md"
+    }
   },
   "finished_at": "2026-12-22 04:26 IST",
   "golden_version": "v2",
@@ -1260,5 +1267,14 @@
         ]
       }
     }
-  }
+  },
+  "required_checks_history": [
+    {
+      "at": "2026-12-22",
+      "checks": {
+        "pii_sweep_count": 1
+      },
+      "note": "as first published: the sweep counted the pulse header's '2026' and '10518' (a year, then the review count on the next line) as one account number"
+    }
+  ]
 }

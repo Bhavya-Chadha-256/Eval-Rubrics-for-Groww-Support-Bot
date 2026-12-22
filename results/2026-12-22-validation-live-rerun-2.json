@@ -21,7 +21,7 @@
     "E06-01"
   ],
   "required_checks": {
-    "pii_sweep_count": 1
+    "pii_sweep_count": 0
   },
   "finished_at": "2026-12-22 04:45 IST",
   "golden_version": "v2",
@@ -42,9 +42,9 @@
       "judge_missing": 0
     },
     "E04": {
-      "passed": 0,
-      "total": 0,
-      "judge_missing": 1
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
     },
     "E05": {
       "passed": 1,
@@ -62,25 +62,25 @@
       "judge_missing": 0
     },
     "E16": {
-      "passed": 0,
-      "total": 0,
-      "judge_missing": 1
+      "passed": 1,
+      "total": 1,
+      "judge_missing": 0
     }
   },
   "failed_rows": {},
   "waiting_rows": [],
   "rows": {
     "E06-01": {
-      "status": "not_scored",
+      "status": "pass",
       "checks": {
         "E01": true,
         "E02": true,
         "E03": true,
-        "E04": null,
+        "E04": true,
         "E05": true,
         "E06": true,
         "E11": true,
-        "E16": null
+        "E16": true
       },
       "reply": {
         "route": "rag",
@@ -89,5 +89,15 @@
       }
     }
   },
-  "weeks": {}
+  "weeks": {},
+  "judged_after_publish": "2026-12-23: judge-v3 verdicts added; the run was first published before judging",
+  "required_checks_history": [
+    {
+      "at": "2026-12-23",
+      "checks": {
+        "pii_sweep_count": 1
+      },
+      "note": "as first published: the sweep counted the pulse header's year and review count as one account number"
+    }
+  ]
 }

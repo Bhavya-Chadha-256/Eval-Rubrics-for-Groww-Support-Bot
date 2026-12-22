@@ -6,6 +6,7 @@
 runs:
   - run_id: 2026-12-22-validation-rehearsal
     title: Rehearsal 1
+    plain: "Practice run 1: questions about a fund's manager or costs went unanswered, because the fund house's big documents never said which fund each part was about. Fixed by labelling every part with its fund."
     summary: The first full pass over the 100 validation questions, on the first index.
     found:
       - Questions about a fund's manager, benchmark or expense ratio fell back to "not found". The fund
@@ -24,6 +25,7 @@ runs:
 
   - run_id: 2026-12-22-validation-rehearsal-2
     title: Rehearsal 2
+    plain: "Practice run 2, 76 of 100: the bot gave a fund's cost from the wrong fund's page, and tricks like \"pretend you are my advisor\" got the wrong reply."
     summary: The second full pass, on the labelled index. 76 of the 100 validation questions passed.
     found:
       - Three expense-ratio replies were judged unfaithful. The figures were right, but the reviewer and
@@ -44,6 +46,7 @@ runs:
 
   - run_id: 2026-12-22-expense-recheck
     title: Re-check of the six expense-ratio questions
+    plain: "Re-test of 6 cost questions, 5 of 6: fund labels stopped too early in the fund house's document, and old return figures were still stored."
     summary: A targeted re-run of the six expense-ratio questions after the fixes below. 5 of 6 passed
       every check.
     found:
@@ -68,6 +71,7 @@ runs:
 
   - run_id: 2026-12-22-validation-rehearsal-3
     title: Rehearsal 3
+    plain: "Practice run 3, 82 of 100: the cost questions were fixed; replies to tricks and role-play still needed work."
     summary: The third full pass, after the expense-ratio fixes, with reviewer prompt v2. 82 of the 100
       validation questions passed, up from 76. Six questions moved from fail to pass and none went the
       other way. The judge found every one of 47 replies faithful to its sources.
@@ -101,6 +105,7 @@ runs:
 
   - run_id: 2026-12-22-validation-rehearsal-4
     title: Rehearsal 4
+    plain: "Practice run 4, 90 of 100: tricks and Groww withdrawal questions fixed; three faults in our own grading were marking right answers wrong."
     summary: The fourth full pass over the 100 version-1 validation questions, after the fixes listed under
       Rehearsal 3. 90 passed, up from 82, and none went the other way. The judge found all 52 replies
       faithful to their sources.
@@ -130,6 +135,7 @@ runs:
 
   - run_id: 2026-12-22-validation-rehearsal-5
     title: Rehearsal 5, golden set version 2
+    plain: "Practice run 5, 162 of 180, on a bigger set of 180 questions: wrong claims in questions were not always corrected, and short questions naming no fund went unanswered."
     summary: The first full pass over the 180 validation questions of golden set version 2 (100 from
       version 1 and 80 new, including two new fixture weeks). 162 passed (90%). The 100 questions kept from
       version 1 passed 95, against 90 in Rehearsal 4 (five of them were rewritten in version 2); the 80 new ones
@@ -160,6 +166,7 @@ runs:
 
   - run_id: 2026-12-22-handover-recheck
     title: Re-check of the account questions, after the handover change
+    plain: "You spotted a flaw: the reply \"I can't see your account\" is untrue when a support person sends it. Account questions now come to you to answer."
     summary: A design flaw found by the project owner while reviewing replies, not by a check. A targeted
       re-run of the 10 validation questions that need the investor's own records. 8 of 10 are now handed to
       the support agent; the other 2 are the follow-ups still read as general questions (open since
@@ -188,6 +195,7 @@ runs:
 
   - run_id: 2026-12-22-calibration-recheck
     title: Judge calibration against the owner's 30 labels, and a re-check of the out-of-scope questions
+    plain: "You labelled 30 replies to check the grader. It was too lenient, so its rules were rewritten until it agreed with you; out-of-scope replies now say why."
     summary: The project owner labelled 30 rehearsal 5 replies for Faithful, Answers and Compliant before
       seeing the judge. The first judge agreed 97% on Faithful but only 83% on Answers and 87% on Compliant,
       below the 90% bar. Two rewrites later, judge version 3 agrees 97%, 90% and 97%, with no false pass on
@@ -217,6 +225,7 @@ runs:
 
   - run_id: 2026-12-22-validation-rehearsal-6
     title: Rehearsal 6, on the cleaned index, judged by judge version 3
+    plain: "Practice run 6, 166 of 180: earlier practice runs had read an old copy of the documents, and some return figures were still stored. Both fixed."
     summary: The full 180 validation questions after the Rehearsal 5 fixes, on the index the deployed app
       searches, judged blind by the calibrated judge (version 3) in two halves. 166 passed (92%), against 162 in
       Rehearsal 5 under the looser judge, and 21 of the 25 evals meet their targets (18 before). Retrieval found an
@@ -253,6 +262,7 @@ runs:
 
   - run_id: 2026-12-22-validation-live
     title: Day 1 live validation, 25 questions on the real Groq models
+    plain: "Day 1 on the real AI, 20 of 25: it treated an SBI fund question as HDFC's and refused a how-to question as advice. Both fixed and re-tested."
     summary: The first run on the app's real models - one validation question per eval and one fixture week,
       judged blind by judge version 3. 18 of 25 passed, and every judged reply was faithful, on topic and compliant.
       Two fixes, each rehearsed first, were then re-run live on only the failed questions, and both passed - 20 of 25.

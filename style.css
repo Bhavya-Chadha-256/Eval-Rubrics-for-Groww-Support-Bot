@@ -194,3 +194,22 @@ html { scroll-behavior: smooth; }
 .ms-ledger td.ms-q { min-width: 14rem; max-width: 24rem; }
 .ms-ledger td:nth-child(n+4):not(.ms-q) { text-align: center; padding-right: 0.5rem; }
 .ms-meaning { display: block; max-width: 34rem; font-size: 0.92rem; line-height: 1.4; color: #4A5468; margin-top: 0.2rem; }
+
+/* The plain report card: summary, verdict, checks and every run */
+.ev-steps { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.55; max-width: 62ch; margin: 0.4rem 0 0.8rem 1.3rem; padding: 0; }
+.ev-steps li { margin: 0 0 0.5rem; padding-left: 0.2rem; }
+.ev-verdict { font-family: var(--sans); font-size: 1.6rem !important; line-height: 1.3; font-weight: 650; margin: 0.3rem 0 0.5rem !important; }
+.ev-group { font-family: var(--sans) !important; font-weight: 650; font-size: 1.02rem; margin: 1.5rem 0 0.3rem !important; }
+.ev-code { color: #8A92A6; font-size: 0.8rem; margin-left: 0.35rem; }
+.ev-met { color: #1F7A4D; font-weight: 600; }
+.ev-miss { color: #9A5B00; font-weight: 600; }
+.ev-none { color: #8A92A6; }
+.ev-run { border-left: 3px solid var(--rule); padding: 0.1rem 0 0.2rem 1.1rem; margin: 1.6rem 0 0.6rem; max-width: 62rem; }
+.ev-run.is-live { border-left-color: #2F47C2; }
+.ev-run h3 { font-family: var(--sans); font-size: 1.12rem; font-weight: 650; margin: 0 0 0.15rem !important; padding: 0 !important; }
+.ev-run .ev-when { font-family: var(--sans) !important; color: #4A5468; font-size: 0.9rem !important; margin: 0 0 0.45rem !important; }
+.ev-run .ev-below { font-family: var(--sans) !important; color: #4A5468; font-size: 0.92rem !important; }
+.ev-run details { font-family: var(--sans); font-size: 0.95rem; margin-top: 0.3rem; }
+.ev-run summary { cursor: pointer; color: #2F47C2; }
+.ev-run summary:focus-visible { outline: 2px solid #2F47C2; outline-offset: 2px; }
+.ev-detail-head { font-weight: 650; margin: 0.6rem 0 0.2rem !important; font-family: var(--sans) !important; }
